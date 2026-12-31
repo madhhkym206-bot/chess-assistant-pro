@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chess & Checkers Assistant v2.5.13 — Unlocked</title>
+<meta name="description" content="14 world-class chess engines incl. Stockfish 17, fully unlocked. Modified APK + official Play Store version. 64-bit ARM64 Android.">
+<meta property="og:title" content="Chess & Checkers Assistant v2.5.13 — Unlocked">
+<meta property="og:description" content="Your pocket chess brain — 14 world-class engines incl. Stockfish 17, fully unlocked.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Chess & Checkers Assistant","operatingSystem":"ANDROID, 64-bit ARM64","applicationCategory":"GameApplication","softwareVersion":"2.5.13","fileSize":"21MB","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["14 engines incl. Stockfish 17, Leela (Lc0), Berserk","Live board analysis on chess.com and lichess","Built-in Syzygy 3-4-5-piece endgame tablebases","Engine vs engine matches","64-bit ARM64 Android devices"]}
+</script>
+<meta name="theme-color" content="#0a0e14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e14; --bg2:#0f1520; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
+  --gold:#d4af37; --gold2:#f5d76e; --em:#10b981; --em2:#34d399;
+  --txt:#e8e6e0; --dim:#9aa3ad; --red:#ef4444;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Cairo',sans-serif;overflow-x:hidden;line-height:1.75}
+::selection{background:var(--gold);color:#000}
+/* progress bar */
+#pbar{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;z-index:999;
+  background:linear-gradient(90deg,var(--gold),var(--em2));transition:width .1s linear}
+/* bg */
+.bgfx{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.bgfx span{position:absolute;font-size:24rem;opacity:.03;color:var(--gold);font-weight:900;animation:floaty 14s ease-in-out infinite}
+.bgfx span:nth-child(1){top:-6%;left:-4%}
+.bgfx span:nth-child(2){bottom:-10%;right:-4%;animation-delay:-5s}
+.bgfx span:nth-child(3){top:36%;right:24%;font-size:15rem;animation-delay:-9s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-26px) rotate(3deg)}}
+.orb{position:fixed;border-radius:50%;filter:blur(110px);opacity:.14;z-index:-1;pointer-events:none;animation:orbmove 18s ease-in-out infinite alternate}
+.orb.g{width:420px;height:420px;background:var(--gold);top:-120px;inset-inline-start:-100px}
+.orb.e{width:380px;height:380px;background:var(--em);bottom:-120px;inset-inline-end:-80px;animation-delay:-8s}
+@keyframes orbmove{to{transform:translate(60px,50px) scale(1.15)}}
+/* nav */
+nav{position:fixed;top:0;inset-inline:0;z-index:99;display:flex;align-items:center;justify-content:space-between;
+  padding:.8rem 4vw;background:rgba(10,14,20,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:1.08rem;color:var(--gold2);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo b{color:var(--em2)}
+.navlinks{display:flex;gap:1.3rem;align-items:center}
+.navlinks a{color:var(--dim);text-decoration:none;font-size:.9rem;font-weight:600;transition:.2s;position:relative}
+.navlinks a::after{content:'';position:absolute;bottom:-4px;inset-inline-start:0;width:0;height:2px;background:var(--gold);transition:.25s}
+.navlinks a:hover{color:var(--gold2)}
+.navlinks a:hover::after{width:100%}
+select#lang{background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:.35rem .6rem;font-family:inherit;font-size:.85rem;cursor:pointer}
+@media(max-width:820px){.navlinks{display:none}}
+/* hero */
+header{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  padding:7rem 5vw 4rem;position:relative}
+.badge{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--gold);color:var(--gold2);
+  padding:.35rem 1.1rem;border-radius:99px;font-size:.85rem;font-weight:700;background:rgba(212,175,55,.08);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,.35)}50%{box-shadow:0 0 22px 4px rgba(212,175,55,.18)}}
+h1{font-size:clamp(2.2rem,7vw,4.3rem);font-weight:900;margin:1.4rem 0 .6rem;line-height:1.3}
+h1 .grad{background:linear-gradient(90deg,var(--gold2),var(--em2),var(--gold2));background-size:200%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.sub{max-width:660px;color:var(--dim);font-size:clamp(1rem,2.4vw,1.18rem)}
+.ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2.2rem}
+.btn{padding:.95rem 2.3rem;border-radius:14px;font-weight:800;font-size:1.05rem;text-decoration:none;font-family:inherit;cursor:pointer;transition:.25s;border:none}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1400;box-shadow:0 8px 30px rgba(212,175,55,.25);position:relative;overflow:hidden}
+.btn-gold::before{content:'';position:absolute;top:0;inset-inline-start:-80%;width:60%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-25deg);animation:swipe 3.2s infinite}
+@keyframes swipe{0%{inset-inline-start:-80%}60%,100%{inset-inline-start:130%}}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(212,175,55,.45)}
+.btn-ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--em2);color:var(--em2)}
+.scrollhint{margin-top:3.4rem;color:var(--dim);font-size:1.4rem;animation:bob 1.8s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+/* sections */
+section{padding:5.5rem 5vw;max-width:1120px;margin:auto}
+.sec-title{font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:900;text-align:center}
+.sec-title i{color:var(--em2);font-style:normal}
+.sec-sub{text-align:center;color:var(--dim);margin:.5rem 0 3rem}
+/* stats */
+.stats{display:flex;gap:2.6rem;margin-top:3.2rem;flex-wrap:wrap;justify-content:center}
+.stats div{text-align:center}
+.stats b{display:block;font-size:1.7rem;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stats small{color:var(--dim);font-size:.85rem}
+/* version cards */
+.verwrap{display:grid;grid-template-columns:1fr;gap:2rem;max-width:660px;margin:0 auto}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:2.2rem;position:relative;
+  backdrop-filter:blur(8px);transition:.3s;display:flex;flex-direction:column;gap:.9rem}
+.vcard:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.vcard.server{border-top:4px solid var(--gold)}
+.vtag{position:absolute;top:-14px;inset-inline-start:2rem;font-size:.75rem;font-weight:800;padding:.25rem .9rem;border-radius:99px;color:#000}
+.vcard.server .vtag{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.vcard h3{font-size:1.3rem;font-weight:900}
+.vcard h3 small{color:var(--dim);font-weight:600;font-size:.85rem}
+.vcard p{color:var(--dim);font-size:.95rem}
+.warnbox{background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.4);border-radius:14px;padding:1rem 1.2rem}
+.warnbox b{color:var(--red);display:block;margin-bottom:.3rem;font-size:.93rem}
+.warnbox p{color:#fca5a5;font-size:.88rem}
+.notebox{background:rgba(16,185,129,.09);border:1px solid rgba(16,185,129,.35);border-radius:14px;padding:1rem 1.2rem}
+.notebox b{color:var(--em2);display:block;margin-bottom:.3rem;font-size:.93rem}
+.notebox p{color:#a7f3d0;font-size:.88rem}
+.dlbtn{margin-top:auto;text-align:center;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1400;
+  padding:.9rem;border-radius:12px;font-weight:800;text-decoration:none;transition:.25s}
+.dlbtn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.copyrow{display:flex;gap:.6rem;justify-content:center;align-items:center}
+.copybtn{background:transparent;border:1px dashed var(--line);color:var(--dim);border-radius:10px;padding:.4rem 1rem;
+  font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;transition:.2s}
+.copybtn:hover{color:var(--gold2);border-color:var(--gold)}
+.meta{font-size:.78rem;color:var(--dim);text-align:center}
+.compat{margin-top:2.2rem;text-align:center;color:var(--dim);font-size:.9rem;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:1rem}
+.compat b{color:var(--gold2)}
+/* comparison table */
+.cmpwrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:.95rem 1.2rem;text-align:center;font-size:.93rem}
+th{background:rgba(212,175,55,.1);color:var(--gold2);font-weight:800}
+td:first-child{font-weight:700;color:var(--txt)}
+th:first-child,td:first-child{text-align:start}
+tr{border-top:1px solid var(--line)}
+td.ok{color:var(--em2);font-weight:700}
+td.mid{color:var(--gold2);font-weight:700}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.5rem;text-align:center;transition:.3s;position:relative}
+.step:hover{border-color:var(--em2);transform:translateY(-4px)}
+.step .num{width:44px;height:44px;margin:0 auto .9rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1400;font-weight:900;font-size:1.15rem}
+.step h4{font-size:1rem;margin-bottom:.3rem}
+.step p{color:var(--dim);font-size:.85rem}
+/* features */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem;transition:.3s}
+.fcard:hover{border-color:rgba(212,175,55,.5);transform:translateY(-4px)}
+.fcard .ico{font-size:2rem;display:block;margin-bottom:.8rem}
+.fcard h4{font-size:1.02rem;margin-bottom:.4rem;color:var(--gold2)}
+.fcard p{color:var(--dim);font-size:.88rem}
+/* engines */
+.filterrow{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.4rem;align-items:center}
+.filter-pill{background:var(--bg2);border:1px solid var(--line);color:var(--dim);border-radius:99px;padding:.45rem 1.3rem;
+  font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer;transition:.2s}
+.filter-pill.on{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,55,.1)}
+#engsearch{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:.55rem 1.1rem;
+  font-family:inherit;font-size:.9rem;width:min(300px,100%)}
+#engsearch:focus{outline:none;border-color:var(--gold)}
+.engwrap{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media(max-width:760px){.engwrap{grid-template-columns:1fr}}
+.eng{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:.85rem 1.1rem;transition:.25s}
+.eng:hover{border-color:var(--gold);transform:scale(1.015)}
+.eng b{font-size:.93rem;color:var(--gold2);white-space:nowrap}
+.eng small{color:var(--dim);font-size:.8rem;flex:1}
+.pill{font-size:.68rem;font-weight:800;padding:.15rem .6rem;border-radius:99px;white-space:nowrap}
+.pill.in{background:rgba(16,185,129,.15);color:var(--em2);border:1px solid rgba(16,185,129,.4)}
+.pill.imp{background:rgba(212,175,55,.12);color:var(--gold2);border:1px solid rgba(212,175,55,.4)}
+.eng.hide{display:none}
+.noresult{text-align:center;color:var(--dim);padding:2rem;display:none}
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:.9rem;overflow:hidden}
+summary{padding:1.1rem 1.4rem;cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;transition:.2s;gap:1rem}
+summary:hover{color:var(--gold2)}
+summary::after{content:'+';font-size:1.3rem;color:var(--em2)}
+details[open] summary::after{content:'−'}
+details p{padding:0 1.4rem 1.2rem;color:var(--dim);font-size:.92rem}
+/* footer + totop */
+footer{text-align:center;padding:3rem 5vw 5rem;color:var(--dim);font-size:.85rem;border-top:1px solid var(--line)}
+footer .brand{color:var(--gold2);font-weight:900;font-size:1rem;margin-bottom:.6rem}
+#totop{position:fixed;bottom:22px;inset-inline-end:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);
+  background:rgba(10,14,20,.85);color:var(--gold2);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:98}
+#totop.show{opacity:1;pointer-events:auto}
+#totop:hover{background:var(--gold);color:#000}
+/* burger */
+#burger{display:none;background:transparent;border:1px solid var(--line);color:var(--gold2);border-radius:10px;font-size:1.15rem;padding:.3rem .7rem;cursor:pointer;font-family:inherit}
+.navlinks a.active{color:var(--gold2)}
+.navlinks a.active::after{width:100%}
+@media(max-width:820px){
+  #burger{display:block}
+  .navlinks.open{display:flex;position:fixed;top:64px;inset-inline:4vw;flex-direction:column;align-items:stretch;
+    background:rgba(10,14,20,.97);border:1px solid var(--line);border-radius:16px;padding:1.2rem;gap:1rem;z-index:98}
+}
+.dlbtn.store{background:linear-gradient(135deg,#34a853,#0f9d58);color:#fff;margin-top:.7rem}
+.storenote{margin-top:.7rem;font-size:.85rem;color:var(--dim);text-align:center}
+.srcnote{margin-top:1.6rem;font-size:.82rem;color:var(--dim);text-align:center;max-width:640px;margin-inline:auto}
+.srcnote a{color:var(--gold2)}
+.elo.ccrl{cursor:help}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;max-width:900px;margin:0 auto}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.legalist{list-style:none;margin-top:.6rem;display:flex;flex-direction:column;gap:.45rem}
+.legalist li{font-size:.9rem;color:var(--dim);padding-inline-start:1.1rem;position:relative}
+.legalist li::before{content:'▸';position:absolute;inset-inline-start:0;color:var(--gold)}
+.contactrow{display:flex;flex-direction:column;align-items:center;gap:.7rem;margin-top:2rem}
+.cnote{font-size:.82rem;color:var(--dim)}
+/* whatsnew */
+#loggrid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+@media(max-width:760px){#loggrid{grid-template-columns:1fr}}
+/* elo chip */
+.elo{font-size:.7rem;color:var(--gold2);opacity:.9;border:1px solid rgba(212,175,55,.35);border-radius:8px;
+  padding:.08rem .45rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* sticky mobile download bar */
+#getbar{position:fixed;bottom:14px;inset-inline:14px;z-index:97;display:none;justify-content:center;align-items:center;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1400;font-weight:900;text-decoration:none;
+  padding:.95rem;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .35s;transform:translateY(120px)}
+#getbar.show{transform:translateY(0)}
+@media(max-width:820px){#getbar{display:flex}}
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+.reveal.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+<div class="bgfx"><span>♞</span><span>♜</span><span>♟</span></div>
+<div class="orb g"></div><div class="orb e"></div>
+
+<nav>
+  <a class="logo" href="#top">♞ Chess <b>Assistant</b></a>
+  <div class="navlinks">
+    <a href="#versions" data-i18n="nav.v"></a>
+    <a href="#whatsnew" data-i18n="nav.l"></a>
+    <a href="#install" data-i18n="nav.i"></a>
+    <a href="#legal" data-i18n="nav.lg"></a>
+    <a href="#features" data-i18n="nav.f"></a>
+    <a href="#engines" data-i18n="nav.e"></a>
+    <a href="#faq" data-i18n="nav.q"></a>
+    <select id="lang" aria-label="Language"></select>
+  </div>
+  <button id="burger" aria-label="Menu">☰</button>
+</nav>
+
+<header id="top">
+  <span class="badge" data-i18n="hero.badge"></span>
+  <h1><span data-i18n="hero.t1"></span><br><span class="grad">v2.5.13 — UNLOCKED</span></h1>
+  <p class="sub" data-i18n="hero.sub"></p>
+  <div class="ctas">
+    <a class="btn btn-gold" href="#versions" data-i18n="hero.cta"></a>
+    <a class="btn btn-ghost" href="#features" data-i18n="hero.cta2"></a>
+    <button class="btn btn-ghost" id="sharebtn" data-i18n="misc.share" type="button"></button>
+  </div>
+  <div class="stats">
+    <div><b data-count="14" data-suffix="+">0</b><small data-stat></small></div>
+    <div><b data-count="100" data-suffix="%">0</b><small data-stat></small></div>
+    <div><b>ARM64</b><small data-stat></small></div>
+  </div>
+  <div class="scrollhint">⌄</div>
+</header>
+
+<section id="versions">
+  <h2 class="sec-title reveal" data-i18n="ver.title"></h2>
+  <p class="sec-sub reveal" data-i18n="ver.sub"></p>
+  <div class="verwrap">
+    <div class="vcard server reveal">
+      <span class="vtag" data-i18n="v1.tag"></span>
+      <h3>♞ Chess-Checkers-Assistant <small>v2.5.13 · unlocked</small></h3>
+      <p data-i18n="v1.desc"></p>
+      <div class="warnbox">
+        <b data-i18n="v1.warn1"></b>
+        <p data-i18n="v1.warn2"></p>
+      </div>
+      <div class="notebox"><p data-i18n="v1.note"></p></div>
+      <a class="dlbtn" href="https://github.com/madhhkym206-bot/chess-assistant-pro/releases/download/v2.5.13/final-v2.apk" data-i18n="dl"></a>
+      <div class="copyrow"><button class="copybtn" data-copy="https://github.com/madhhkym206-bot/chess-assistant-pro/releases/download/v2.5.13/final-v2.apk" data-i18n-ph="misc.copy"></button></div>
+      <a class="dlbtn store" href="https://play.google.com/store/apps/details?id=com.chess.assistant" target="_blank" rel="noopener" data-i18n="store.btn"></a>
+      <div class="storenote"><p data-i18n="store.note"></p></div>
+      <div class="meta" data-i18n="meta"></div>
+    </div>
+  </div>
+  <div class="compat reveal" data-i18n="compat"></div>
+</section>
+
+<section id="whatsnew">
+  <h2 class="sec-title reveal" data-i18n="log.title"></h2>
+  <p class="sec-sub reveal" data-i18n="log.sub"></p>
+  <div id="loggrid">
+    <div class="fcard reveal"><span class="ico"></span><h4></h4><p></p></div>
+    <div class="fcard reveal"><span class="ico"></span><h4></h4><p></p></div>
+    <div class="fcard reveal"><span class="ico"></span><h4></h4><p></p></div>
+    <div class="fcard reveal"><span class="ico"></span><h4></h4><p></p></div>
+  </div>
+</section>
+
+<section id="install">
+  <h2 class="sec-title reveal" data-i18n="install.title"></h2>
+  <p class="sec-sub reveal" data-i18n="install.sub"></p>
+  <div class="steps" id="steplist">
+    <div class="step reveal"><div class="num">1</div><h4></h4><p></p></div>
+    <div class="step reveal"><div class="num">2</div><h4></h4><p></p></div>
+    <div class="step reveal"><div class="num">3</div><h4></h4><p></p></div>
+    <div class="step reveal"><div class="num">4</div><h4></h4><p></p></div>
+  </div>
+</section>
+
+<section id="features">
+  <h2 class="sec-title reveal" data-i18n="feat.title"></h2>
+  <p class="sec-sub reveal" data-i18n="feat.sub"></p>
+  <div class="grid3" id="fgrid">
+    <div class="fcard reveal"><span class="ico"></span><h4></h4><p></p></div>
+    <div class="fcard reveal"><span class="ico"></span><h4></h4><p></p></div>
+    <div class="fcard reveal"><span class="ico"></span><h4></h4><p></p></div>
+    <div class="fcard reveal"><span class="ico"></span><h4></h4><p></p></div>
+    <div class="fcard reveal"><span class="ico"></span><h4></h4><p></p></div>
+    
+  </div>
+</section>
+
+<section id="engines">
+  <h2 class="sec-title reveal" data-i18n="eng.title"></h2>
+  <p class="sec-sub reveal" data-i18n="eng.sub"></p>
+  <div class="filterrow reveal">
+    <button class="filter-pill on" data-filter="all" data-i18n="eng.all"></button>
+    <button class="filter-pill" data-filter="in" data-i18n="eng.in"></button>
+    <input id="engsearch" data-i18n-ph="misc.search" type="text">
+  </div>
+  <div class="engwrap" id="enggrid">
+    <div class="eng e-in"><b>Stockfish 17</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3640</span><small>NNUE · #1</small><span class="pill in" data-i18n="eng.in"></span></div>
+    <div class="eng e-in"><b>Leela (Lc0)</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3600</span><small>Neural · MCTS</small><span class="pill in" data-i18n="eng.in"></span></div>
+    <div class="eng e-in"><b>Berserk 13</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3560</span><small>Open Source</small><span class="pill in" data-i18n="eng.in"></span></div>
+    <div class="eng e-in"><b>Koivisto 9</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3500</span><small>Light NNUE</small><span class="pill in" data-i18n="eng.in"></span></div>
+    <div class="eng e-in"><b>Stormphrax</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3540</span><small>Top-15</small><span class="pill in" data-i18n="eng.in"></span></div>
+    <div class="eng e-in"><b>RubiChess</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3480</span><small>Stable</small><span class="pill in" data-i18n="eng.in"></span></div>
+    <div class="eng e-in"><b>Caissa</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3390</span><small>Deep Search</small><span class="pill in" data-i18n="eng.in"></span></div>
+    <div class="eng e-in"><b>Clover 7</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3520</span><small>Rising Star</small><span class="pill in" data-i18n="eng.in"></span></div>
+    <div class="eng e-in"><b>Halogen 12</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3480</span><small>Reliable</small><span class="pill in" data-i18n="eng.in"></span></div>
+    <div class="eng e-in"><b>PlentyChess</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3450</span><small>CEGT Climber</small><span class="pill in" data-i18n="eng.in"></span></div>
+    <div class="eng e-in"><b>Alexandria</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3440</span><small>Research Rich</small><span class="pill in" data-i18n="eng.in"></span></div>
+    <div class="eng e-in"><b>Rodent IV</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3320</span><small>Human Styles</small><span class="pill in" data-i18n="eng.in"></span></div>
+    <div class="eng e-in"><b>Patricia</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3220</span><small>Tiny NNUE</small><span class="pill in" data-i18n="eng.in"></span></div>
+    <div class="eng e-in"><b>Marcher</b><span class="elo ccrl" title="CCRL 40/15 approximate rating">~3310</span><small>Fast Search</small><span class="pill in" data-i18n="eng.in"></span></div>
+  </div>
+  <div class="noresult" id="noresult" data-i18n="misc.noresult"></div>
+  <p class="srcnote reveal" data-i18n="srcnote"></p>
+</section>
+
+<section id="faq">
+  <h2 class="sec-title reveal" data-i18n="faq.title"></h2>
+  <p class="sec-sub reveal" data-i18n="faq.sub"></p>
+  <div id="faqlist">
+    <details class="reveal"><summary></summary><p></p></details>
+    <details class="reveal"><summary></summary><p></p></details>
+    <details class="reveal"><summary></summary><p></p></details>
+    <details class="reveal"><summary></summary><p></p></details>
+    <details class="reveal"><summary></summary><p></p></details>
+  </div>
+</section>
+
+
+<section id="legal">
+  <h2 class="sec-title reveal" data-i18n="legal.title"></h2>
+  <p class="sec-sub reveal" data-i18n="legal.sub"></p>
+  <div class="grid2">
+    <div class="fcard reveal">
+      <span class="ico">🔒</span>
+      <h4 data-i18n="legal.priv_t"></h4>
+      <ul class="legalist">
+        <li data-i18n="legal.p1"></li>
+        <li data-i18n="legal.p2"></li>
+        <li data-i18n="legal.p3"></li>
+        <li data-i18n="legal.p4"></li>
+      </ul>
+    </div>
+    <div class="fcard reveal">
+      <span class="ico">⚖️</span>
+      <h4 data-i18n="legal.terms_t"></h4>
+      <ul class="legalist">
+        <li data-i18n="legal.t1"></li>
+        <li data-i18n="legal.t2"></li>
+        <li data-i18n="legal.t3"></li>
+        <li data-i18n="legal.t4"></li>
+      </ul>
+    </div>
+  </div>
+  <div class="contactrow reveal">
+    <a class="btn btn-ghost" href="https://github.com/madhhkym206-bot/chess-assistant-pro/issues" target="_blank" rel="noopener" data-i18n="legal.contact"></a>
+    <span class="cnote" data-i18n="legal.cnote"></span>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">♞ Chess & Checkers Assistant — v2.5.13 Unlocked</div>
+  <p data-i18n="foot.note"></p>
+  <p data-i18n="foot.made"></p>
+</footer>
+
+<a id="getbar" href="#versions" data-i18n="misc.getapp"></a>
+
+<button id="totop" aria-label="Top">↑</button>
+
+<script>
+const I18N = {
+ "ar": {
+  "nav": {
+   "f": "الميزات",
+   "v": "النسخ",
+   "l": "الجديد",
+   "e": "المحركات",
+   "q": "الأسئلة",
+   "i": "التثبيت",
+   "lg": "الخصوصية والشروط"
+  },
+  "hero": {
+   "badge": "♟️ مفتوح بالكامل — مجاني 100%",
+   "t1": "مساعدك الذكي للشطرنج والداما",
+   "sub": "14 محرك عالمي بقيادة Stockfish — يقرأ لوحتك ويقترح أفضل نقلة أثناء لعبك على chess.com و lichess وأي تطبيق",
+   "cta": "⬇ حمّل النسخة الآن",
+   "cta2": "اكتشف الميزات"
+  },
+  "stats": [
+   "محرك قوي",
+   "مفتوح بلا دفع",
+   "مدعوم بالكامل"
+  ],
+  "ver": {
+   "title": "اختر نسختك",
+   "sub": "نسخة واحدة كاملة — كل شيء مفتوح"
+  },
+  "v1": {
+   "tag": "النسخة الكاملة — مفتوحة بالكامل",
+   "desc": "نسخة معدلة بميزات البريميوم كلها مفتوحة — شاهد تحذير تسجيل الدخول بالأسفل.",
+   "warn1": "⚠️ تنبيه مهم حول تسجيل الدخول",
+   "warn2": "قد يترتب على تسجيل الدخول مخاطر حظر، لذلك يُفضَّل عدم تسجيل الدخول. وحتى لو لم يتم تسجيل الدخول فلن تتغير الميزات إطلاقاً — ستبقى كلها مفتوحة.",
+   "note": "✔ جميع ميزات البريميوم تعمل سواء سجّلت الدخول أم لا."
+  },
+  "dl": "⬇ تحميل APK",
+  "meta": "حجم 21 ميجابايت · إصدار 2.5.13 (118)",
+  "compat": "<b>التوافق:</b> أجهزة ARM64 (64-بت) فقط · الحجم 21 ميجابايت · إصدار 2.5.13 (118) · فعّل «التثبيت من مصادر غير معروفة» عند أول تثبيت. لم يُختبر على كل الأجهزة — لو فشل التثبيت استخدم نسخة بلاي ستور.",
+  "feat": {
+   "title": "ميزات تخلط الرموس",
+   "sub": "كل ما في النسخة المدفوعة… وأكثر",
+   "f": [
+    [
+     "♟️",
+     "14 محرك عالمي",
+     "Stockfish وLeela العصبي وBerserk وغيرهم — كل محرك بأسلوب لعب مختلف ومدى قوة من مبتدئ حتى super-GM"
+    ],
+    [
+     "⚔️",
+     "مباريات المحركات",
+     "أشعل حرب بين محركين وشاهد من يفوز — وضع Engine Match جاهز"
+    ],
+    [
+     "📡",
+     "محركات تعمل محلياً",
+     "كل المحركات تعمل على معالج جهازك — تحليل اللوحة يحدث على جهازك مباشرة"
+    ],
+    [
+     "👁️",
+     "تحليل اللوحة المباشر",
+     "يقرأ اللوحة من شاشتك فوق chess.com أو lichess ويقترح أفضل النقلات فوراً — مع دعم صوتي"
+    ],
+    [
+     "🔓",
+     "فك كامل",
+     "لا دفع، لا ترخيص، لا قيود — CHECK_LICENSE مُزال نهائياً"
+    ]
+   ]
+  },
+  "eng": {
+   "title": "ترسانة المحركات",
+   "sub": "14 محرك مدمج — كلها تعمل محلياً على جهازك",
+   "in": "مدمج",
+   "all": "الكل"
+  },
+  "faq": {
+   "title": "أسئلة شائعة",
+   "sub": "كل اللي محتاج تعرفه",
+   "q": [
+    [
+     "كيف أثبّت التطبيق؟",
+     "حمّل ملف APK، فعّل «التثبيت من مصادر غير معروفة» من إعدادات الهاتف، ثم اضغط الملف وثبّت. لو كان إصدار قديم موجود اعمل Uninstall أولاً."
+    ],
+    [
+     "هل التطبيق مجاني فعلاً؟",
+     "نعم 100% — كل ميزات البريميوم مفتوحة، لا اشتراكات ولا عمليات شراء ولا فحص ترخيص."
+    ],
+    [
+     "لماذا التطبيق مجاني؟",
+     "فحص الترخيص أُزيل من هذا الإصدار نهائياً، فتعمل كل ميزات البريميوم دون اشتراك أو دفع — وكل شيء يبقى مفتوحاً."
+    ],
+    [
+     "ما إصدارات أندرويد المدعومة؟",
+     "أي جهاز أندرويد 64-بت (ARM64). لو لم يُثبَّت الملف المعدل على جهازك، استخدم النسخة الرسمية من بلاي ستور بالأسفل."
+    ],
+    [
+     "هل يحتاج التطبيق إلى إنترنت؟",
+     "حسابات المحركات تتم محلياً على معالج جهازك ولا تحتاج إنترنت. أما الميزات المتصلة بالمنصات — مثل قراءة اللوحة أثناء لعبك على chess.com أو lichess — فهي تحتاج اتصالاً بالإنترنت."
+    ]
+   ]
+  },
+  "foot": {
+   "note": "المحركات ملك لمؤلفيها — Stockfish مرخّص بـ GPL ومحركات المصدر المفتوح بحقوقها.",
+   "made": "صُنع بـ ❤️ لعشاق الشطرنج"
+  },
+  "install": {
+   "title": "التثبيت في 4 خطوات",
+   "sub": "أقل من دقيقة وتكون جاهز",
+   "steps": [
+    [
+     "حمّل الملف",
+     "اضغط زر التحميل واحصل على APK"
+    ],
+    [
+     "اسمح بالمصادر غير المعروفة",
+     "الإعدادات ← الأمان ← تثبيت من مصادر غير معروفة"
+    ],
+    [
+     "ثبّت الملف",
+     "اضغط على ملف APK واتبع خطوات التثبيت"
+    ],
+    [
+     "افتح واستمتع",
+     "كل الميزات مفتوحة — بدون تسجيل دخول"
+    ]
+   ]
+  },
+  "log": {
+   "title": "ما الجديد في الإصدار",
+   "sub": "أبرز ما في تحديث 2.5.13",
+   "items": [
+    [
+     "🔓",
+     "فحص الترخيص مُزال",
+     "لا اشتراكات ولا قيود — كل ميزات البريميوم تعمل فوراً"
+    ],
+    [
+     "⚡",
+     "أداء أسرع",
+     "تحسينات على سرعة المحركات واستجابة التحليل المباشر"
+    ],
+    [
+     "♟️",
+     "قواعد نهايات Syzygy",
+     "قواعد نهايات مدمجة (3-4-5 قطع) للعب النهايات بدقة مثالية"
+    ],
+    [
+     "🛡️",
+     "مبني لمعمارية ARM64",
+     "محسّن لأجهزة أندرويد الحديثة 64-بت"
+    ]
+   ]
+  },
+  "srcnote": "قيم Elo تقريبية وفق قوائم CCRL (تصنيف 40/15) — القوة الفعلية تختلف حسب جهازك وضبط الوقت. <a href=\"https://ccrl.chessdom.com/ccrl/4040/\" target=\"_blank\" rel=\"noopener\">قائمة تصنيفات CCRL</a>",
+  "misc": {
+   "search": "ابحث عن محرك…",
+   "copy": "📋 انسخ رابط التحميل",
+   "noresult": "مفيش نتائج — جرب اسم تاني",
+   "copied": "✓ تم النسخ",
+   "share": "📤 شارك الصفحة",
+   "getapp": "⬇ تحميل APK"
+  },
+  "store": {
+   "btn": "⬇ حمّل من Google Play",
+   "note": "النسخة الرسمية المجانية على بلاي ستور — تحديثات تلقائية وتوافق كامل مع Play Protect. النسخة المعدلة بالأعلى تضيف ميزات البريميوم مفتوحة."
+  },
+  "legal": {
+   "title": "الخصوصية والشروط",
+   "sub": "بكل شفافية — اعرف حقك وحدود استخدامك",
+   "priv_t": "سياسة الخصوصية",
+   "p1": "لا نجمع أي بيانات شخصية — حسابات المحركات تتم على جهازك بالكامل",
+   "p2": "يستخدم الموقع شبكات إعلانية خارجية (Adsterra) لدعم استمرارية الخدمة المجانية، ولا يستخدم ملفات تتبع (Cookies)",
+   "p3": "تسجيل الدخول داخل النسخة المعدلة على مسؤوليتك وحدك — وقد يعرّضك للحظر كما هو مذكور في التحذير",
+   "p4": "النسخة الرسمية على بلاي ستور تخضع لسياسة خصوصية جوجل والمطوّر الأصلي",
+   "terms_t": "شروط الاستخدام",
+   "t1": "النسخة المعدلة للاستخدام الشخصي فقط — يُمنع إعادة نشرها أو بيعها أو توزيعها",
+   "t2": "المحركات ملك مؤلفيها — Stockfish مرخّص بترخيص GPL والمحركات الأخرى بحقوقها",
+   "t3": "هذا الموقع غير تابع للمطوّر الرسمي للتطبيق",
+   "t4": "عند أي إبلاغ عن انتهاك سيتم التعامل مع المادة المعنية فوراً",
+   "contact": "🐛 تواصل معنا عبر GitHub Issues",
+   "cnote": "للاستفسارات أو الإبلاغ عن مشكلة أو طلب إزالة محتوى"
+  }
+ },
+ "en": {
+  "nav": {
+   "f": "Features",
+   "v": "Versions",
+   "l": "What's New",
+   "e": "Engines",
+   "q": "FAQ",
+   "i": "Install",
+   "lg": "Privacy & Terms"
+  },
+  "hero": {
+   "badge": "♟️ Fully Unlocked — 100% Free",
+   "t1": "Your Smart Chess & Checkers Assistant",
+   "sub": "14 world-class engines led by Stockfish — reads your board and suggests the best moves live on chess.com, lichess and any app",
+   "cta": "⬇ Download Now",
+   "cta2": "Explore Features"
+  },
+  "stats": [
+   "powerful engine",
+   "Unlocked, No Paywalls",
+   "Supported Android"
+  ],
+  "ver": {
+   "title": "Choose Your Version",
+   "sub": "One complete build — everything unlocked"
+  },
+  "v1": {
+   "tag": "Full Version — Fully Unlocked",
+   "desc": "Modified build with every Premium feature unlocked — see the login warning below.",
+   "warn1": "⚠️ Important login warning",
+   "warn2": "Logging in may lead to ban risks, so it is best NOT to log in. Even without logging in, features will not change at all — everything stays unlocked.",
+   "note": "✔ All Premium features work whether you sign in or not."
+  },
+  "dl": "⬇ Download APK",
+  "meta": "21 MB · version 2.5.13 (118)",
+  "compat": "<b>Compatibility:</b> 64-bit ARM64 devices only · 21 MB · v2.5.13 (118) · enable “Install from unknown sources” on first install. Not tested on every device — if install fails, use the Play Store version.",
+  "feat": {
+   "title": "Features That Crush It",
+   "sub": "Everything in the paid version… and more",
+   "f": [
+    [
+     "♟️",
+     "14 World-Class Engines",
+     "Stockfish, neural Leela, Berserk and more — each with its own style and strength from beginner to super-GM"
+    ],
+    [
+     "⚔️",
+     "Engine Matches",
+     "Set two engines against each other and watch the war — Engine Match mode built in"
+    ],
+    [
+     "📡",
+     "Engines run locally",
+     "Every engine runs on your device's processor — board analysis happens right on your phone"
+    ],
+    [
+     "👁️",
+     "Live Board Analysis",
+     "Reads the board from your screen over chess.com or lichess and suggests best moves instantly — with voice support"
+    ],
+    [
+     "🔓",
+     "Fully Unlocked",
+     "No payments, no license, no limits — CHECK_LICENSE removed for good"
+    ]
+   ]
+  },
+  "eng": {
+   "title": "The Engine Arsenal",
+   "sub": "14 built-in engines — all running locally on your device",
+   "in": "Built-in",
+   "all": "All"
+  },
+  "faq": {
+   "title": "FAQ",
+   "sub": "Everything you need to know",
+   "q": [
+    [
+     "How do I install the app?",
+     "Download the APK, enable “Install from unknown sources” in phone settings, then tap the file and install. If an older version exists, uninstall it first."
+    ],
+    [
+     "Is it really free?",
+     "Yes, 100% — every Premium feature is unlocked: no subscriptions, no purchases, no license checks."
+    ],
+    [
+     "Why is it free?",
+     "The license check was completely removed from this build, so every Premium feature works with no subscription or payment — everything stays unlocked."
+    ],
+    [
+     "Which Android versions are supported?",
+     "Any 64-bit (ARM64) Android device. If the modified APK won't install on yours, use the official Play Store version below."
+    ],
+    [
+     "Does the app need internet?",
+     "Engine calculations run locally on your device's processor and need no internet. Connected features — like reading the board while you play on chess.com or lichess — do require an internet connection."
+    ]
+   ]
+  },
+  "foot": {
+   "note": "Engines belong to their authors — Stockfish is GPL-licensed, other open-source engines under their own licenses.",
+   "made": "Built with ❤️ for chess lovers"
+  },
+  "install": {
+   "title": "Install in 4 Steps",
+   "sub": "Under a minute and you're set",
+   "steps": [
+    [
+     "Download the file",
+     "Hit the download button and grab the APK"
+    ],
+    [
+     "Allow unknown sources",
+     "Settings → Security → Install unknown apps"
+    ],
+    [
+     "Install the file",
+     "Tap the APK and follow the prompts"
+    ],
+    [
+     "Open & enjoy",
+     "Everything unlocked — no sign-in needed"
+    ]
+   ]
+  },
+  "log": {
+   "title": "What's New in v2.5.13",
+   "sub": "Highlights of the latest update",
+   "items": [
+    [
+     "🔓",
+     "License check removed",
+     "No subscriptions, no limits — every Premium feature works instantly"
+    ],
+    [
+     "⚡",
+     "Faster performance",
+     "Engine speed and live-analysis responsiveness improved"
+    ],
+    [
+     "♟️",
+     "Syzygy tablebases",
+     "Built-in 3-4-5-piece endgame tablebases for perfect endgame play"
+    ],
+    [
+     "🛡️",
+     "Built for 64-bit ARM64",
+     "Optimized for modern 64-bit Android devices"
+    ]
+   ]
+  },
+  "srcnote": "Elo figures are approximate CCRL 40/15 ratings — real strength varies with your hardware and time control. <a href=\"https://ccrl.chessdom.com/ccrl/4040/\" target=\"_blank\" rel=\"noopener\">CCRL rating list</a>",
+  "misc": {
+   "search": "Search an engine…",
+   "copy": "📋 Copy download link",
+   "noresult": "No results — try another name",
+   "copied": "✓ Copied",
+   "share": "📤 Share",
+   "getapp": "⬇ Get the APK"
+  },
+  "store": {
+   "btn": "⬇ Get it on Google Play",
+   "note": "The official free version on Google Play — automatic updates, fully Play Protect compatible. The modified build above adds the unlocked Premium features."
+  },
+  "legal": {
+   "title": "Privacy & Terms",
+   "sub": "Full transparency — know your rights and limits",
+   "priv_t": "Privacy Policy",
+   "p1": "We collect no personal data — engine calculations happen entirely on your device",
+   "p2": "This site uses third-party ad networks (Adsterra) to support the free service, and uses no tracking cookies",
+   "p3": "Logging in inside the modified build is entirely at your own risk — it may lead to a ban as stated in the warning",
+   "p4": "The official Play Store version is governed by Google's and the original developer's privacy policy",
+   "terms_t": "Terms of Use",
+   "t1": "The modified build is for personal use only — redistribution, selling or sharing it is prohibited",
+   "t2": "Engines belong to their authors — Stockfish is GPL-licensed, others under their own licenses",
+   "t3": "This site is not affiliated with the app's official developer",
+   "t4": "Reported infringements will be addressed promptly",
+   "contact": "🐛 Contact us via GitHub Issues",
+   "cnote": "For questions, bug reports or content takedown requests"
+  }
+ },
+ "fr": {
+  "nav": {
+   "f": "Fonctions",
+   "v": "Versions",
+   "l": "Nouveautés",
+   "e": "Moteurs",
+   "q": "FAQ",
+   "i": "Installer",
+   "lg": "Confidentialité"
+  },
+  "hero": {
+   "badge": "♟️ Entièrement débloqué — 100% gratuit",
+   "t1": "Votre assistant intelligent d'échecs",
+   "sub": "Plus de 15 moteurs de classe mondiale menés par Stockfish — lit votre échiquier et suggère les meilleurs coups en direct",
+   "cta": "⬇ Télécharger maintenant",
+   "cta2": "Découvrir"
+  },
+  "stats": [
+   "moteur puissant",
+   "Débloqué sans paiement",
+   "Android pris en charge"
+  ],
+  "ver": {
+   "title": "Choisissez votre version",
+   "sub": "Une version complète — tout est débloqué"
+  },
+  "v1": {
+   "tag": "Version complète — tout débloqué",
+   "desc": "Version modifiée avec toutes les fonctions Premium débloquées — voir l'avertissement de connexion ci-dessous.",
+   "warn1": "⚠️ Avertissement de connexion",
+   "warn2": "La connexion peut entraîner des risques de bannissement — mieux vaut ne pas se connecter. Même sans connexion, les fonctions restent intégralement débloquées.",
+   "note": "✔ Toutes les fonctions Premium marchent, connexion ou non."
+  },
+  "dl": "⬇ Télécharger l'APK",
+  "meta": "21 Mo · version 2.5.13 (118)",
+  "compat": "<b>Compatibilité :</b> appareils ARM64 (64 bits) uniquement · 21 Mo · v2.5.13 (118) · activez « sources inconnues » au premier lancement. Non testé sur tous les appareils — en cas d'échec, utilisez la version Play Store.",
+  "feat": {
+   "title": "Des fonctions qui cartonnent",
+   "sub": "Tout ce que la version payante offre… et plus",
+   "f": [
+    [
+     "♟️",
+     "14 moteurs de classe mondiale",
+     "Stockfish, Leela neuronal, Berserk… chacun avec son style et sa force"
+    ],
+    [
+     "⚔️",
+     "Matchs de moteurs",
+     "Faites s'affronter deux moteurs et regardez"
+    ],
+    [
+     "📡",
+     "Moteurs 100% locaux",
+     "Chaque moteur tourne sur le processeur de votre appareil — l'analyse se fait sur place"
+    ],
+    [
+     "👁️",
+     "Analyse d'échiquier en direct",
+     "Lit le plateau sur chess.com ou lichess et suggère les meilleurs coups"
+    ],
+    [
+     "🔓",
+     "Entièrement débloqué",
+     "Aucun paiement, aucune licence, aucune limite"
+    ]
+   ]
+  },
+  "eng": {
+   "title": "L'arsenal des moteurs",
+   "sub": "14 moteurs intégrés — tous exécutés localement sur votre appareil",
+   "in": "Intégré",
+   "all": "Tous"
+  },
+  "faq": {
+   "title": "FAQ",
+   "sub": "Tout ce qu'il faut savoir",
+   "q": [
+    [
+     "Comment installer ?",
+     "Téléchargez l'APK, activez « sources inconnues », puis installez. Désinstallez l'ancienne version d'abord."
+    ],
+    [
+     "Est-ce vraiment gratuit ?",
+     "Oui, 100% — tout le Premium est débloqué."
+    ],
+    [
+     "Pourquoi c'est gratuit ?",
+     "La vérification de licence a été entièrement supprimée : tout le Premium fonctionne sans abonnement ni paiement."
+    ],
+    [
+     "Android compatibles ?",
+     "Tout appareil Android 64 bits (ARM64). Si l'APK modifié ne s'installe pas, utilisez la version officielle du Play Store ci-dessous."
+    ],
+    [
+     "L'application nécessite-t-elle Internet ?",
+     "Les calculs des moteurs s'exécutent localement sur le processeur de votre appareil, sans Internet. Les fonctions connectées — comme la lecture de l'échiquier pendant vos parties sur chess.com ou lichess — nécessitent une connexion."
+    ]
+   ]
+  },
+  "foot": {
+   "note": "Les moteurs appartiennent à leurs auteurs — Stockfish sous GPL.",
+   "made": "Fait avec ❤️ pour les amoureux des échecs"
+  },
+  "install": {
+   "title": "Installer en 4 étapes",
+   "sub": "Moins d'une minute",
+   "steps": [
+    [
+     "Téléchargez le fichier",
+     "Appuyez sur le bouton et récupérez le fichier APK"
+    ],
+    [
+     "Autorisez les sources inconnues",
+     "Paramètres → Sécurité → Apps inconnues"
+    ],
+    [
+     "Installez",
+     "Touchez l'APK et suivez les étapes"
+    ],
+    [
+     "Ouvrez et profitez",
+     "Tout est débloqué"
+    ]
+   ]
+  },
+  "log": {
+   "title": "Nouveautés de la version",
+   "sub": "Points forts de la mise à jour 2.5.13",
+   "items": [
+    [
+     "🔓",
+     "Vérification de licence supprimée",
+     "Aucun abonnement, aucune limite — tout le Premium fonctionne"
+    ],
+    [
+     "⚡",
+     "Performances améliorées",
+     "Moteurs plus rapides et analyse en direct plus réactive"
+    ],
+    [
+     "♟️",
+     "Tablebases Syzygy",
+     "Tables de finales 3-4-5 pièces intégrées pour un jeu de finale parfait"
+    ],
+    [
+     "🛡️",
+     "Conçu pour ARM64 64 bits",
+     "Optimisé pour les appareils Android 64 bits récents"
+    ]
+   ]
+  },
+  "srcnote": "Les Elo sont des valeurs approximatives CCRL (40/15) — la force réelle varie selon l'appareil et la cadence. <a href=\"https://ccrl.chessdom.com/ccrl/4040/\" target=\"_blank\" rel=\"noopener\">Liste des classements CCRL</a>",
+  "misc": {
+   "search": "Chercher un moteur…",
+   "copy": "📋 Copier le lien",
+   "noresult": "Aucun résultat",
+   "copied": "✓ Copié",
+   "share": "📤 Partager",
+   "getapp": "⬇ Obtenir l'APK"
+  },
+  "store": {
+   "btn": "⬇ Disponible sur Google Play",
+   "note": "La version officielle gratuite sur Google Play — mises à jour automatiques, entièrement compatible Play Protect. La version modifiée ci-dessus ajoute les fonctions Premium débloquées."
+  },
+  "legal": {
+   "title": "Confidentialité & Conditions",
+   "sub": "Transparence totale — vos droits et vos limites",
+   "priv_t": "Politique de confidentialité",
+   "p1": "Aucune donnée personnelle collectée — les calculs des moteurs se font entièrement sur votre appareil",
+   "p2": "Ce site utilise des réseaux publicitaires tiers (Adsterra) pour soutenir le service gratuit, sans cookies de suivi",
+   "p3": "La connexion dans la version modifiée est à vos propres risques — un bannissement est possible comme indiqué",
+   "p4": "La version officielle du Play Store est régie par la politique de Google et du développeur d'origine",
+   "terms_t": "Conditions d'utilisation",
+   "t1": "La version modifiée est pour usage personnel uniquement — republication, vente ou partage interdits",
+   "t2": "Les moteurs appartiennent à leurs auteurs — Stockfish sous licence GPL, les autres sous leurs licences",
+   "t3": "Ce site n'est pas affilié au développeur officiel de l'application",
+   "t4": "Toute atteinte signalée sera traitée rapidement",
+   "contact": "🐛 Contactez-nous via GitHub Issues",
+   "cnote": "Pour vos questions, rapports de bugs ou demandes de retrait"
+  }
+ },
+ "es": {
+  "nav": {
+   "f": "Funciones",
+   "v": "Versiones",
+   "l": "Novedades",
+   "e": "Motores",
+   "q": "FAQ",
+   "i": "Instalar",
+   "lg": "Privacidad"
+  },
+  "hero": {
+   "badge": "♟️ Totalmente desbloqueado — 100% gratis",
+   "t1": "Tu asistente inteligente de ajedrez",
+   "sub": "Más de 15 motores de clase mundial liderados por Stockfish — lee tu tablero y sugiere las mejores jugadas en vivo",
+   "cta": "⬇ Descargar ahora",
+   "cta2": "Explorar"
+  },
+  "stats": [
+   "motor potente",
+   "Desbloqueado sin pago",
+   "Android compatible"
+  ],
+  "ver": {
+   "title": "Elige tu versión",
+   "sub": "Una versión completa — todo desbloqueado"
+  },
+  "v1": {
+   "tag": "Versión completa — todo desbloqueado",
+   "desc": "Versión modificada con todas las funciones Premium desbloqueadas — ver la advertencia de inicio de sesión abajo.",
+   "warn1": "⚠️ Advertencia de inicio de sesión",
+   "warn2": "Iniciar sesión puede implicar riesgos de baneo — es mejor no iniciar sesión. Incluso sin sesión, las funciones no cambian en absoluto.",
+   "note": "✔ Todas las funciones Premium funcionan, con o sin sesión."
+  },
+  "dl": "⬇ Descargar APK",
+  "meta": "21 MB · versión 2.5.13 (118)",
+  "compat": "<b>Compatibilidad:</b> solo dispositivos ARM64 (64 bits) · 21 MB · v2.5.13 (118) · activa «fuentes desconocidas» la primera vez. No probado en todos los dispositivos — si falla, usa la versión de Play Store.",
+  "feat": {
+   "title": "Funciones que impresionan",
+   "sub": "Todo lo de la versión de pago… y más",
+   "f": [
+    [
+     "♟️",
+     "14 motores de clase mundial",
+     "Stockfish, Leela neuronal, Berserk… cada uno con su estilo y fuerza"
+    ],
+    [
+     "⚔️",
+     "Partidas de motores",
+     "Enfrenta dos motores y mira quién gana"
+    ],
+    [
+     "📡",
+     "Motores 100% locales",
+     "Cada motor funciona en el procesador de tu dispositivo — el análisis ocurre en tu teléfono"
+    ],
+    [
+     "👁️",
+     "Análisis de tablero en vivo",
+     "Lee el tablero en chess.com o lichess y sugiere las mejores jugadas"
+    ],
+    [
+     "🔓",
+     "Totalmente desbloqueado",
+     "Sin pagos, sin licencias, sin límites"
+    ]
+   ]
+  },
+  "eng": {
+   "title": "El arsenal de motores",
+   "sub": "14 motores integrados — todos funcionan localmente en tu dispositivo",
+   "in": "Integrado",
+   "all": "Todos"
+  },
+  "faq": {
+   "title": "Preguntas frecuentes",
+   "sub": "Todo lo que necesitas saber",
+   "q": [
+    [
+     "¿Cómo instalo?",
+     "Descarga el APK, activa «fuentes desconocidas» e instala. Desinstala la versión anterior primero."
+    ],
+    [
+     "¿Es gratis de verdad?",
+     "Sí, 100% — todo Premium desbloqueado."
+    ],
+    [
+     "¿Por qué es gratis?",
+     "La verificación de licencia se eliminó por completo: todo Premium funciona sin suscripción ni pago."
+    ],
+    [
+     "¿Android compatibles?",
+     "Cualquier dispositivo Android de 64 bits (ARM64). Si el APK modificado no se instala, usa la versión oficial de Play Store de abajo."
+    ],
+    [
+     "¿La app necesita internet?",
+     "Los cálculos de los motores se realizan localmente en el procesador de tu dispositivo, sin internet. Las funciones conectadas — como leer el tablero mientras juegas en chess.com o lichess — sí requieren conexión."
+    ]
+   ]
+  },
+  "foot": {
+   "note": "Los motores pertenecen a sus autores — Stockfish bajo GPL.",
+   "made": "Hecho con ❤️ para los amantes del ajedrez"
+  },
+  "install": {
+   "title": "Instala en 4 pasos",
+   "sub": "Menos de un minuto",
+   "steps": [
+    [
+     "Descarga el archivo",
+     "Pulsa el botón y obtén el APK"
+    ],
+    [
+     "Permite fuentes desconocidas",
+     "Ajustes → Seguridad → Apps desconocidas"
+    ],
+    [
+     "Instala el archivo",
+     "Toca el APK y sigue los pasos"
+    ],
+    [
+     "Abre y disfruta",
+     "Todo desbloqueado"
+    ]
+   ]
+  },
+  "log": {
+   "title": "Novedades de la versión",
+   "sub": "Lo mejor de la actualización 2.5.13",
+   "items": [
+    [
+     "🔓",
+     "Verificación de licencia eliminada",
+     "Sin suscripciones ni límites — todo Premium funciona al instante"
+    ],
+    [
+     "⚡",
+     "Rendimiento más rápido",
+     "Motores más veloces y análisis en vivo más ágil"
+    ],
+    [
+     "♟️",
+     "Tablebases Syzygy",
+     "Tablas de finales de 3-4-5 piezas integradas para un juego de final perfecto"
+    ],
+    [
+     "🛡️",
+     "Creado para ARM64 de 64 bits",
+     "Optimizado para dispositivos Android modernos de 64 bits"
+    ]
+   ]
+  },
+  "srcnote": "Los Elo son valores aproximados de CCRL (40/15) — la fuerza real varía según tu hardware y el ritmo de juego. <a href=\"https://ccrl.chessdom.com/ccrl/4040/\" target=\"_blank\" rel=\"noopener\">Lista de ratings CCRL</a>",
+  "misc": {
+   "search": "Buscar un motor…",
+   "copy": "📋 Copiar enlace",
+   "noresult": "Sin resultados",
+   "copied": "✓ Copiado",
+   "share": "📤 Compartir",
+   "getapp": "⬇ Obtener el APK"
+  },
+  "store": {
+   "btn": "⬇ Consíguelo en Google Play",
+   "note": "La versión oficial gratuita en Google Play — actualizaciones automáticas y total compatibilidad con Play Protect. La versión modificada de arriba añade las funciones Premium desbloqueadas."
+  },
+  "legal": {
+   "title": "Privacidad y Términos",
+   "sub": "Transparencia total — conoce tus derechos y límites",
+   "priv_t": "Política de Privacidad",
+   "p1": "No recopilamos datos personales — los cálculos de los motores ocurren en tu dispositivo",
+   "p2": "Este sitio usa redes publicitarias externas (Adsterra) para mantener el servicio gratuito, sin cookies de rastreo",
+   "p3": "Iniciar sesión en la versión modificada es bajo tu propio riesgo — puede provocar un bloqueo como se advierte",
+   "p4": "La versión oficial de Play Store se rige por la política de Google y del desarrollador original",
+   "terms_t": "Términos de Uso",
+   "t1": "La versión modificada es solo para uso personal — se prohibe redistribuirla, venderla o compartirla",
+   "t2": "Los motores pertenecen a sus autores — Stockfish bajo licencia GPL, los demás bajo sus licencias",
+   "t3": "Este sitio no está afiliado al desarrollador oficial de la app",
+   "t4": "Las infracciones reportadas serán atendidas rápidamente",
+   "contact": "🐛 Contáctanos vía GitHub Issues",
+   "cnote": "Para preguntas, reportes de errores o solicitudes de retiro de contenido"
+  }
+ },
+ "de": {
+  "nav": {
+   "f": "Funktionen",
+   "v": "Versionen",
+   "l": "Neu",
+   "e": "Engines",
+   "q": "FAQ",
+   "i": "Installation",
+   "lg": "Datenschutz"
+  },
+  "hero": {
+   "badge": "♟️ Vollständig entsperrt — 100% kostenlos",
+   "t1": "Dein smarter Schach-Assistent",
+   "sub": "Über 15 Weltklasse-Engines angeführt von Stockfish — liest dein Brett und schlägt die besten Züge live vor",
+   "cta": "⬇ Jetzt herunterladen",
+   "cta2": "Mehr entdecken"
+  },
+  "stats": [
+   "starke Engine",
+   "Entsperrt ohne Bezahlung",
+   "Android unterstützt"
+  ],
+  "ver": {
+   "title": "Wähle deine Version",
+   "sub": "Eine vollständige Version — alles entsperrt"
+  },
+  "v1": {
+   "tag": "Vollversion — vollständig entsperrt",
+   "desc": "Modifizierte Version mit allen entsperrten Premium-Funktionen — Login-Warnung siehe unten.",
+   "warn1": "⚠️ Login-Warnung",
+   "warn2": "Die Anmeldung kann Bann-Risiken mit sich bringen — am besten nicht anmelden. Auch ohne Anmeldung bleiben alle Funktionen entsperrt.",
+   "note": "✔ Alle Premium-Funktionen funktionieren mit oder ohne Anmeldung."
+  },
+  "dl": "⬇ APK herunterladen",
+  "meta": "21 MB · Version 2.5.13 (118)",
+  "compat": "<b>Kompatibilität:</b> nur 64-Bit-ARM64-Geräte · 21 MB · v2.5.13 (118) · beim ersten Installieren „Unbekannte Quellen“ erlauben. Nicht auf jedem Gerät getestet — bei Problemen die Play-Store-Version nutzen.",
+  "feat": {
+   "title": "Funktionen, die umhauen",
+   "sub": "Alles aus der Bezahlversion… und mehr",
+   "f": [
+    [
+     "♟️",
+     "14 Weltklasse-Engines",
+     "Stockfish, neuronales Leela, Berserk… jede mit eigenem Stil und Stärke"
+    ],
+    [
+     "⚔️",
+     "Engine-Matches",
+     "Lass zwei Engines gegeneinander antreten"
+    ],
+    [
+     "📡",
+     "Engines laufen lokal",
+     "Jede Engine läuft auf dem Prozessor deines Geräts — die Analyse bleibt auf dem Telefon"
+    ],
+    [
+     "👁️",
+     "Live-Brettanalyse",
+     "Liest das Brett auf chess.com oder lichess und schlägt sofort Züge vor"
+    ],
+    [
+     "🔓",
+     "Vollständig entsperrt",
+     "Keine Zahlungen, keine Lizenz, keine Grenzen"
+    ]
+   ]
+  },
+  "eng": {
+   "title": "Das Engine-Arsenal",
+   "sub": "14 integrierte Engines — alle laufen lokal auf deinem Gerät",
+   "in": "Integriert",
+   "all": "Alle"
+  },
+  "faq": {
+   "title": "FAQ",
+   "sub": "Alles, was du wissen musst",
+   "q": [
+    [
+     "Wie installiere ich?",
+     "APK laden, „Unbekannte Quellen“ aktivieren, installieren. Alte Version vorher deinstallieren."
+    ],
+    [
+     "Wirklich kostenlos?",
+     "Ja, 100% — alles Premium entsperrt."
+    ],
+    [
+     "Warum ist es kostenlos?",
+     "Die Lizenzprüfung wurde vollständig entfernt — alle Premium-Funktionen ohne Abo oder Zahlung."
+    ],
+    [
+     "Unterstützte Android-Versionen?",
+     "Jedes 64-Bit-Android-Gerät (ARM64). Wenn die modifizierte APK nicht installiert wird, nutze die offizielle Play-Store-Version unten."
+    ],
+    [
+     "Braucht die App Internet?",
+     "Die Engine-Berechnungen laufen lokal auf dem Prozessor deines Geräts — ganz ohne Internet. Vernetzte Funktionen — wie das Lesen des Bretts während du auf chess.com oder lichess spielst — brauchen dagegen eine Verbindung."
+    ]
+   ]
+  },
+  "foot": {
+   "note": "Die Engines gehören ihren Autoren — Stockfish unter GPL.",
+   "made": "Mit ❤️ für Schachfans gebaut"
+  },
+  "install": {
+   "title": "In 4 Schritten installieren",
+   "sub": "Unter einer Minute",
+   "steps": [
+    [
+     "Datei herunterladen",
+     "Button antippen und APK holen"
+    ],
+    [
+     "Unbekannte Quellen erlauben",
+     "Einstellungen → Sicherheit → Unbekannte Apps"
+    ],
+    [
+     "Datei installieren",
+     "APK antippen und folgen"
+    ],
+    [
+     "Öffnen & genießen",
+     "Alles entsperrt"
+    ]
+   ]
+  },
+  "log": {
+   "title": "Neu in dieser Version",
+   "sub": "Highlights des Updates 2.5.13",
+   "items": [
+    [
+     "🔓",
+     "Lizenzprüfung entfernt",
+     "Keine Abos, keine Grenzen — alle Premium-Funktionen aktiv"
+    ],
+    [
+     "⚡",
+     "Schnellere Leistung",
+     "Schnellere Engines und flüssigere Live-Analyse"
+    ],
+    [
+     "♟️",
+     "Syzygy-Tablebases",
+     "Integrierte 3-4-5-Stein-Endspieldatenbanken für perfektes Endspiel"
+    ],
+    [
+     "🛡️",
+     "Für 64-Bit-ARM64 gebaut",
+     "Optimiert für moderne 64-Bit-Android-Geräte"
+    ]
+   ]
+  },
+  "srcnote": "Die Elo-Werte sind Näherungen aus den CCRL-Listen (40/15) — die tatsächliche Stärke hängt von Hardware und Bedenkzeit ab. <a href=\"https://ccrl.chessdom.com/ccrl/4040/\" target=\"_blank\" rel=\"noopener\">CCRL-Rangliste</a>",
+  "misc": {
+   "search": "Engine suchen…",
+   "copy": "📋 Link kopieren",
+   "noresult": "Keine Ergebnisse",
+   "copied": "✓ Kopiert",
+   "share": "📤 Teilen",
+   "getapp": "⬇ APK holen"
+  },
+  "store": {
+   "btn": "⬇ Bei Google Play holen",
+   "note": "Die offizielle kostenlose Version im Play Store — automatische Updates, voll kompatibel mit Play Protect. Die modifizierte Version oben enthält die entsperrten Premium-Funktionen."
+  },
+  "legal": {
+   "title": "Datenschutz & Nutzungsbedingungen",
+   "sub": "Volle Transparenz — deine Rechte und Grenzen",
+   "priv_t": "Datenschutzerklärung",
+   "p1": "Wir sammeln keine personenbezogenen Daten — alle Berechnungen bleiben auf deinem Gerät",
+   "p2": "Diese Seite nutzt externe Werbenetzwerke (Adsterra) zur Unterstützung des kostenlosen Dienstes, ohne Tracking-Cookies",
+   "p3": "Das Einloggen in der modifizierten Version geschieht auf eigenes Risiko — ein Bann ist möglich, wie gewarnt",
+   "p4": "Die offizielle Play-Store-Version unterliegt der Datenschutzerklärung von Google und dem ursprünglichen Entwickler",
+   "terms_t": "Nutzungsbedingungen",
+   "t1": "Die modifizierte Version ist nur für den persönlichen Gebrauch — Weiterverbreitung, Verkauf und Teilen verboten",
+   "t2": "Die Engines gehören ihren Autoren — Stockfish unter GPL, die anderen unter eigenen Lizenzen",
+   "t3": "Diese Seite steht in keiner Verbindung zum offiziellen Entwickler",
+   "t4": "Gemeldete Verstöße werden umgehend bearbeitet",
+   "contact": "🐛 Kontakt über GitHub Issues",
+   "cnote": "Für Fragen, Fehlermeldungen oder Entfernungsanfragen"
+  }
+ },
+ "tr": {
+  "nav": {
+   "f": "Özellikler",
+   "v": "Sürümler",
+   "l": "Yenilikler",
+   "e": "Motorlar",
+   "q": "SSS",
+   "i": "Kurulum",
+   "lg": "Gizlilik"
+  },
+  "hero": {
+   "badge": "♟️ Tamamen kilitsiz — %100 ücretsiz",
+   "t1": "Akıllı satranç asistanın",
+   "sub": "Stockfish öncülüğünde 14 dünya klası motor — tahtanı okur ve en iyi hamleleri canlı önerir",
+   "cta": "⬇ Hemen indir",
+   "cta2": "Keşfet"
+  },
+  "stats": [
+   "güçlü motor",
+   "Ödemesiz kilit açıldı",
+   "Desteklenen Android"
+  ],
+  "ver": {
+   "title": "Sürümünü seç",
+   "sub": "Tek eksiksiz sürüm — her şey açık"
+  },
+  "v1": {
+   "tag": "Tam sürüm — tamamen açık",
+   "desc": "Tüm Premium özellikleri açık, değiştirilmiş sürüm — giriş uyarısı aşağıda.",
+   "warn1": "⚠️ Giriş uyarısı",
+   "warn2": "Giriş yapmak ban riski doğurabilir — giriş yapmamak en iyisi. Giriş yapmasan bile özellikler hiç değişmez, hepsi açık kalır.",
+   "note": "✔ Tüm Premium özellikler giriş yapıp yapmama fark etmez çalışır."
+  },
+  "dl": "⬇ APK indir",
+  "meta": "21 MB · sürüm 2.5.13 (118)",
+  "compat": "<b>Uyumluluk:</b> yalnızca 64-bit ARM64 cihazlar · 21 MB · v2.5.13 (118) · ilk kurulumda «bilinmeyen kaynaklara» izin ver. Her cihazda test edilmedi — kurulum olmazsa Play Store sürümünü kullan.",
+  "feat": {
+   "title": "Efsane özellikler",
+   "sub": "Ücretli sürümdeki her şey… ve fazlası",
+   "f": [
+    [
+     "♟️",
+     "14 dünya klası motor",
+     "Stockfish, sinirsel Leela, Berserk… her biri kendi tarzı ve gücüyle"
+    ],
+    [
+     "⚔️",
+     "Motor maçları",
+     "İki motoru karşılaştır, savaşı izle"
+    ],
+    [
+     "📡",
+     "Motorlar yerel çalışır",
+     "Her motor cihazının işlemcisinde çalışır — analiz telefonunda yapılır"
+    ],
+    [
+     "👁️",
+     "Canlı tahta analizi",
+     "chess.com veya lichess üzerinde tahtayı okur, en iyi hamleleri anında önerir"
+    ],
+    [
+     "🔓",
+     "Tamamen kilitsiz",
+     "Ödeme yok, lisans yok, sınır yok"
+    ]
+   ]
+  },
+  "eng": {
+   "title": "Motor cephaneliği",
+   "sub": "14 yerleşik motor — tümü cihazında yerel çalışır",
+   "in": "Yerleşik",
+   "all": "Tümü"
+  },
+  "faq": {
+   "title": "SSS",
+   "sub": "Bilmen gereken her şey",
+   "q": [
+    [
+     "Nasıl kurarım?",
+     "APK'yı indir, «bilinmeyen kaynakları» etkinleştir, kur. Eski sürüm varsa önce kaldır."
+    ],
+    [
+     "Gerçekten ücretsiz mi?",
+     "Evet, %100 — tüm Premium açık."
+    ],
+    [
+     "Neden ücretsiz?",
+     "Lisans kontrolü tamamen kaldırıldı — tüm Premium özellikler abonelik ve ödeme olmadan çalışır."
+    ],
+    [
+     "Desteklenen Android?",
+     "64-bit (ARM64) her Android cihazı. Değiştirilmiş APK kurulmazsa aşağıdaki resmi Play Store sürümünü kullan."
+    ],
+    [
+     "Uygulama internet gerektiriyor mu?",
+     "Motor hesaplamaları cihazının işlemcisinde yerel yapılır, internet gerekmez. Bağlantılı özellikler — chess.com veya lichess'te oynarken tahtayı okumak gibi — ise internet bağlantısı ister."
+    ]
+   ]
+  },
+  "foot": {
+   "note": "Motorlar yazarlarına aittir — Stockfish GPL lisanslıdır.",
+   "made": "Satranç severler için ❤️ ile yapıldı"
+  },
+  "install": {
+   "title": "4 Adımda Kurulum",
+   "sub": "Bir dakikadan az",
+   "steps": [
+    [
+     "Dosyayı indir",
+     "İndir düğmesine bas ve APK dosyasını al"
+    ],
+    [
+     "Bilinmeyen kaynaklara izin ver",
+     "Ayarlar → Güvenlik → Bilinmeyen uygulamalar"
+    ],
+    [
+     "Dosyayı kur",
+     "APK'ya dokun ve adımları izle"
+    ],
+    [
+     "Aç ve keyfini çıkar",
+     "Her şey açık"
+    ]
+   ]
+  },
+  "log": {
+   "title": "Sürümdeki yenilikler",
+   "sub": "2.5.13 güncellemesinin öne çıkanları",
+   "items": [
+    [
+     "🔓",
+     "Lisans kontrolü kaldırıldı",
+     "Abonelik yok, sınır yok — tüm Premium anında açık"
+    ],
+    [
+     "⚡",
+     "Daha hızlı performans",
+     "Motorlar hızlandı, canlı analiz daha akıcı"
+    ],
+    [
+     "♟️",
+     "Syzygy tabloları",
+     "Yerleşik 3-4-5 taşlı son oyun tabloları — kusursuz son oyun"
+    ],
+    [
+     "🛡️",
+     "64-bit ARM64 için tasarlandı",
+     "Modern 64-bit Android cihazlar için optimize edildi"
+    ]
+   ]
+  },
+  "srcnote": "Elo değerleri CCRL (40/15) listelerine göre yaklaşıktır — gerçek güç cihazına ve düşünme süresine göre değişir. <a href=\"https://ccrl.chessdom.com/ccrl/4040/\" target=\"_blank\" rel=\"noopener\">CCRL derece listesi</a>",
+  "misc": {
+   "search": "Motor ara…",
+   "copy": "📋 Bağlantıyı kopyala",
+   "noresult": "Sonuç yok",
+   "copied": "✓ Kopyalandı",
+   "share": "📤 Paylaş",
+   "getapp": "⬇ APK'yı al"
+  },
+  "store": {
+   "btn": "⬇ Google Play'den al",
+   "note": "Google Play'deki resmi ücretsiz sürüm — otomatik güncellemeler, Play Protect ile tam uyumlu. Yukarıdaki değiştirilmiş sürüm kilitli Premium özellikleri ekler."
+  },
+  "legal": {
+   "title": "Gizlilik ve Şartlar",
+   "sub": "Tam şeffaflık — haklarını ve sınırlarını bil",
+   "priv_t": "Gizlilik Politikası",
+   "p1": "Kişisel veri toplamıyoruz — motor hesaplamaları tamamen cihazında yapılır",
+   "p2": "Bu site, ücretsiz hizmeti desteklemek için harici reklam ağları (Adsterra) kullanır; izleme çerezi kullanmaz",
+   "p3": "Değiştirilmiş sürümde giriş yapmak tamamen senin riskinde — uyarıda belirtildiği gibi ban olabilirsin",
+   "p4": "Resmi Play Store sürümü Google'ın ve orijinal geliştiricinin politikasına tabidir",
+   "terms_t": "Kullanım Şartları",
+   "t1": "Değiştirilmiş sürüm yalnızca kişisel kullanım içindir — yeniden yayınlamak, satmak veya paylaşmak yasaktır",
+   "t2": "Motorlar yazarlarına aittir — Stockfish GPL lisanslı, diğerleri kendi lisansları altındadır",
+   "t3": "Bu site uygulamanın resmi geliştiricisiyle bağlantılı değildir",
+   "t4": "Bildirilen ihlaller derhal ele alınır",
+   "contact": "🐛 GitHub Issues ile bize ulaş",
+   "cnote": "Sorular, hata bildirimleri veya içerik kaldırma talepleri için"
+  }
+ },
+ "ru": {
+  "nav": {
+   "f": "Функции",
+   "v": "Версии",
+   "l": "Новое",
+   "e": "Движки",
+   "q": "FAQ",
+   "i": "Установка",
+   "lg": "Приватность"
+  },
+  "hero": {
+   "badge": "♟️ Полностью разблокировано — 100% бесплатно",
+   "t1": "Ваш умный шахматный помощник",
+   "sub": "14 двигателей мирового класса во главе со Stockfish — читает вашу доску и подсказывает лучшие ходы в реальном времени",
+   "cta": "⬇ Скачать сейчас",
+   "cta2": "Подробнее"
+  },
+  "stats": [
+   "мощный движок",
+   "Разблокировано без оплаты",
+   "Поддерживаемый Android"
+  ],
+  "ver": {
+   "title": "Выберите свою версию",
+   "sub": "Одна полная версия — всё открыто"
+  },
+  "v1": {
+   "tag": "Полная версия — всё открыто",
+   "desc": "Изменённая версия со всеми открытыми Premium-функциями — предупреждение о входе ниже.",
+   "warn1": "⚠️ Предупреждение о входе",
+   "warn2": "Вход в аккаунт может привести к риску блокировки — лучше не входить. Даже без входа функции никак не меняются — всё остаётся открытым.",
+   "note": "✔ Все функции Premium работают со входом или без."
+  },
+  "dl": "⬇ Скачать APK",
+  "meta": "21 МБ · версия 2.5.13 (118)",
+  "compat": "<b>Совместимость:</b> только 64-битные устройства ARM64 · 21 МБ · v2.5.13 (118) · при первой установке разрешите «неизвестные источники». Протестировано не на всех устройствах — если не устанавливается, используйте версию из Play Store.",
+  "feat": {
+   "title": "Функции, которые впечатляют",
+   "sub": "Всё из платной версии… и больше",
+   "f": [
+    [
+     "♟️",
+     "14 двигателей мирового класса",
+     "Stockfish, нейронная Leela, Berserk… каждый со своим стилем и силой"
+    ],
+    [
+     "⚔️",
+     "Матчи движков",
+     "Стравите два движка и смотрите, кто победит"
+    ],
+    [
+     "📡",
+     "Движки работают локально",
+     "Каждый движок работает на процессоре вашего устройства — анализ происходит на телефоне"
+    ],
+    [
+     "👁️",
+     "Живой анализ доски",
+     "Читает доску на chess.com или lichess и мгновенно подсказывает ходы"
+    ],
+    [
+     "🔓",
+     "Полностью разблокировано",
+     "Без платежей, лицензий и ограничений"
+    ]
+   ]
+  },
+  "eng": {
+   "title": "Арсенал движков",
+   "sub": "14 встроенных движков — все работают локально на вашем устройстве",
+   "in": "Встроен",
+   "all": "Все"
+  },
+  "faq": {
+   "title": "FAQ",
+   "sub": "Всё, что нужно знать",
+   "q": [
+    [
+     "Как установить?",
+     "Скачайте APK, включите «неизвестные источники» и установите. Старую версию сначала удалите."
+    ],
+    [
+     "Это правда бесплатно?",
+     "Да, 100% — весь Premium открыт."
+    ],
+    [
+     "Почему бесплатно?",
+     "Проверка лицензии полностью удалена — весь Premium работает без подписки и оплаты."
+    ],
+    [
+     "Поддерживаемый Android?",
+     "Любое 64-битное (ARM64) Android-устройство. Если изменённый APK не устанавливается, используйте официальную версию из Play Store ниже."
+    ],
+    [
+     "Нужно ли приложению интернет?",
+     "Расчёты движков выполняются локально на процессоре вашего устройства — интернет не нужен. А подключённые функции — такие как чтение доски во время игры на chess.com или lichess — требуют соединения."
+    ]
+   ]
+  },
+  "foot": {
+   "note": "Движки принадлежат их авторам — Stockfish под GPL.",
+   "made": "Создано с ❤️ для любителей шахмат"
+  },
+  "install": {
+   "title": "Установка в 4 шага",
+   "sub": "Меньше минуты",
+   "steps": [
+    [
+     "Скачайте файл",
+     "Нажмите кнопку и получите APK"
+    ],
+    [
+     "Разрешите неизвестные источники",
+     "Настройки → Безопасность → Неизвестные приложения"
+    ],
+    [
+     "Установите файл",
+     "Нажмите на APK и следуйте шагам"
+    ],
+    [
+     "Откройте и наслаждайтесь",
+     "Всё разблокировано"
+    ]
+   ]
+  },
+  "log": {
+   "title": "Что нового в версии",
+   "sub": "Главное в обновлении 2.5.13",
+   "items": [
+    [
+     "🔓",
+     "Проверка лицензии удалена",
+     "Без подписок и ограничений — весь Premium работает сразу"
+    ],
+    [
+     "⚡",
+     "Быстрее производительность",
+     "Движки быстрее, живой анализ отзывчивее"
+    ],
+    [
+     "♟️",
+     "Таблицы Syzygy",
+     "Встроенные таблицы эндшпиля на 3-4-5 фигур для идеальной игры в эндшпиле"
+    ],
+    [
+     "🛡️",
+     "Создан для 64-бит ARM64",
+     "Оптимизирован для современных 64-бит Android-устройств"
+    ]
+   ]
+  },
+  "srcnote": "Значения Elo — приблизительные рейтинги CCRL (40/15); реальная сила зависит от устройства и контроля времени. <a href=\"https://ccrl.chessdom.com/ccrl/4040/\" target=\"_blank\" rel=\"noopener\">Рейтинг-лист CCRL</a>",
+  "misc": {
+   "search": "Найти движок…",
+   "copy": "📋 Скопировать ссылку",
+   "noresult": "Нет результатов",
+   "copied": "✓ Скопировано",
+   "share": "📤 Поделиться",
+   "getapp": "⬇ Скачать APK"
+  },
+  "store": {
+   "btn": "⬇ Скачать из Google Play",
+   "note": "Официальная бесплатная версия в Google Play — автоматические обновления, полная совместимость с Play Protect. Изменённая версия выше добавляет открытые Premium-функции."
+  },
+  "legal": {
+   "title": "Приватность и условия",
+   "sub": "Полная прозрачность — ваши права и ограничения",
+   "priv_t": "Политика конфиденциальности",
+   "p1": "Мы не собираем личные данные — все расчёты движков остаются на вашем устройстве",
+   "p2": "Сайт использует сторонние рекламные сети (Adsterra) для поддержки бесплатного сервиса, без трекинг-куки",
+   "p3": "Вход в изменённой версии — полностью на ваш риск, возможна блокировка, как указано в предупреждении",
+   "p4": "Официальная версия в Play Store подчиняется политике Google и исходного разработчика",
+   "terms_t": "Условия использования",
+   "t1": "Изменённая версия только для личного использования — повторное распространение, продажа и передача запрещены",
+   "t2": "Движки принадлежат их авторам — Stockfish под лицензией GPL, остальные под своими лицензиями",
+   "t3": "Этот сайт не связан с официальным разработчиком приложения",
+   "t4": "Сообщённые нарушения будут оперативно рассмотрены",
+   "contact": "🐛 Связаться через GitHub Issues",
+   "cnote": "Для вопросов, отчётов об ошибках и запросов на удаление"
+  }
+ },
+ "pt": {
+  "nav": {
+   "f": "Recursos",
+   "v": "Versões",
+   "l": "Novidades",
+   "e": "Motores",
+   "q": "FAQ",
+   "i": "Instalar",
+   "lg": "Privacidade"
+  },
+  "hero": {
+   "badge": "♟️ Totalmente desbloqueado — 100% grátis",
+   "t1": "Seu assistente inteligente de xadrez",
+   "sub": "Mais de 15 motores de classe mundial liderados pelo Stockfish — lê seu tabuleiro e sugere as melhores jogadas ao vivo",
+   "cta": "⬇ Baixar agora",
+   "cta2": "Explorar"
+  },
+  "stats": [
+   "motor potente",
+   "Desbloqueado sem pagamento",
+   "Android compatível"
+  ],
+  "ver": {
+   "title": "Escolha sua versão",
+   "sub": "Uma versão completa — tudo desbloqueado"
+  },
+  "v1": {
+   "tag": "Versão completa — tudo desbloqueado",
+   "desc": "Versão modificada com todos os recursos Premium desbloqueados — veja o aviso de login abaixo.",
+   "warn1": "⚠️ Aviso de login",
+   "warn2": "Fazer login pode acarretar riscos de ban — é melhor não fazer login. Mesmo sem login, os recursos não mudam em nada.",
+   "note": "✔ Todos os recursos Premium funcionam, com ou sem login."
+  },
+  "dl": "⬇ Baixar APK",
+  "meta": "21 MB · versão 2.5.13 (118)",
+  "compat": "<b>Compatibilidade:</b> apenas dispositivos ARM64 (64 bits) · 21 MB · v2.5.13 (118) · ative «fontes desconhecidas» na primeira instalação. Não testado em todos os aparelhos — se falhar, use a versão da Play Store.",
+  "feat": {
+   "title": "Recursos que impressionam",
+   "sub": "Tudo da versão paga… e mais",
+   "f": [
+    [
+     "♟️",
+     "14 motores de classe mundial",
+     "Stockfish, Leela neural, Berserk… cada um com estilo e força próprios"
+    ],
+    [
+     "⚔️",
+     "Partidas de motores",
+     "Enfrente dois motores e assista à guerra"
+    ],
+    [
+     "📡",
+     "Motores 100% locais",
+     "Cada motor roda no processador do seu aparelho — a análise acontece no próprio telefone"
+    ],
+    [
+     "👁️",
+     "Análise de tabuleiro ao vivo",
+     "Lê o tabuleiro no chess.com ou lichess e sugere as melhores jogadas"
+    ],
+    [
+     "🔓",
+     "Totalmente desbloqueado",
+     "Sem pagamentos, sem licença, sem limites"
+    ]
+   ]
+  },
+  "eng": {
+   "title": "O arsenal de motores",
+   "sub": "14 motores integrados — todos rodam localmente no seu aparelho",
+   "in": "Integrado",
+   "all": "Todos"
+  },
+  "faq": {
+   "title": "FAQ",
+   "sub": "Tudo o que você precisa saber",
+   "q": [
+    [
+     "Como instalar?",
+     "Baixe o APK, ative «fontes desconhecidas» e instale. Desinstale a versão antiga antes."
+    ],
+    [
+     "É grátis de verdade?",
+     "Sim, 100% — todo Premium desbloqueado."
+    ],
+    [
+     "Por que é grátis?",
+     "A verificação de licença foi totalmente removida — todo Premium funciona sem assinatura nem pagamento."
+    ],
+    [
+     "Android compatíveis?",
+     "Qualquer aparelho Android de 64 bits (ARM64). Se o APK modificado não instalar, use a versão oficial da Play Store abaixo."
+    ],
+    [
+     "O app precisa de internet?",
+     "Os cálculos dos motores acontecem localmente no processador do seu aparelho, sem internet. Já os recursos conectados — como ler o tabuleiro enquanto você joga no chess.com ou lichess — exigem conexão."
+    ]
+   ]
+  },
+  "foot": {
+   "note": "Os motores pertencem aos seus autores — Stockfish sob GPL.",
+   "made": "Feito com ❤️ para amantes do xadrez"
+  },
+  "install": {
+   "title": "Instale em 4 passos",
+   "sub": "Menos de um minuto",
+   "steps": [
+    [
+     "Baixe o arquivo",
+     "Toque no botão e pegue o APK"
+    ],
+    [
+     "Permita fontes desconhecidas",
+     "Ajustes → Segurança → Apps desconhecidos"
+    ],
+    [
+     "Instale o arquivo",
+     "Toque no APK e siga os passos"
+    ],
+    [
+     "Abra e aproveite",
+     "Tudo desbloqueado"
+    ]
+   ]
+  },
+  "log": {
+   "title": "Novidades da versão",
+   "sub": "Destaques da atualização 2.5.13",
+   "items": [
+    [
+     "🔓",
+     "Verificação de licença removida",
+     "Sem assinaturas nem limites — todo Premium funciona na hora"
+    ],
+    [
+     "⚡",
+     "Desempenho mais rápido",
+     "Motores mais velozes e análise ao vivo mais fluida"
+    ],
+    [
+     "♟️",
+     "Tablebases Syzygy",
+     "Tabelas de finais de 3-4-5 peças integradas para um final perfeito"
+    ],
+    [
+     "🛡️",
+     "Feito para ARM64 de 64 bits",
+     "Otimizado para dispositivos Android modernos de 64 bits"
+    ]
+   ]
+  },
+  "srcnote": "Os valores de Elo são aproximações das listas CCRL (40/15) — a força real varia conforme o aparelho e o ritmo de jogo. <a href=\"https://ccrl.chessdom.com/ccrl/4040/\" target=\"_blank\" rel=\"noopener\">Lista de ratings CCRL</a>",
+  "misc": {
+   "search": "Buscar um motor…",
+   "copy": "📋 Copiar link",
+   "noresult": "Sem resultados",
+   "copied": "✓ Copiado",
+   "share": "📤 Compartilhar",
+   "getapp": "⬇ Obter o APK"
+  },
+  "store": {
+   "btn": "⬇ Obter no Google Play",
+   "note": "A versão oficial gratuita na Google Play — atualizações automáticas e total compatibilidade com o Play Protect. A versão modificada acima adiciona os recursos Premium desbloqueados."
+  },
+  "legal": {
+   "title": "Privacidade e Termos",
+   "sub": "Transparência total — seus direitos e limites",
+   "priv_t": "Política de Privacidade",
+   "p1": "Não coletamos dados pessoais — os cálculos dos motores ficam no seu aparelho",
+   "p2": "Este site usa redes publicitárias externas (Adsterra) para manter o serviço gratuito, sem cookies de rastreamento",
+   "p3": "Fazer login na versão modificada é por sua conta e risco — pode gerar banimento, como avisado",
+   "p4": "A versão oficial da Play Store segue a política do Google e do desenvolvedor original",
+   "terms_t": "Termos de Uso",
+   "t1": "A versão modificada é apenas para uso pessoal — é proibido redistribuir, vender ou compartilhar",
+   "t2": "Os motores pertencem aos seus autores — Stockfish sob licença GPL, os demais sob suas licenças",
+   "t3": "Este site não é afiliado ao desenvolvedor oficial do app",
+   "t4": "Infrações relatadas serão tratadas prontamente",
+   "contact": "🐛 Fale conosco via GitHub Issues",
+   "cnote": "Para dúvidas, relatórios de erros ou pedidos de remoção"
+  }
+ },
+ "zh": {
+  "nav": {
+   "f": "功能",
+   "v": "版本",
+   "l": "新功能",
+   "e": "引擎",
+   "q": "常见问题",
+   "i": "安装",
+   "lg": "隐私与条款"
+  },
+  "hero": {
+   "badge": "♟️ 完全解锁 — 100%免费",
+   "t1": "你的智能国际象棋助手",
+   "sub": "以 Stockfish 为首的 14 世界级引擎 — 读取你的棋盘，在对弈时实时推荐最佳走法",
+   "cta": "⬇ 立即下载",
+   "cta2": "探索功能"
+  },
+  "stats": [
+   "强大引擎",
+   "解锁无付费",
+   "支持的安卓"
+  ],
+  "ver": {
+   "title": "选择你的版本",
+   "sub": "一个完整版本 — 全部解锁"
+  },
+  "v1": {
+   "tag": "完整版 — 全部解锁",
+   "desc": "修改版，所有高级功能已解锁 — 登录警告见下方。",
+   "warn1": "⚠️ 登录警告",
+   "warn2": "登录可能带来封号风险 — 建议不要登录。即使不登录，功能也完全不变，全部保持解锁。",
+   "note": "✔ 无论是否登录，所有高级功能均可使用。"
+  },
+  "dl": "⬇ 下载 APK",
+  "meta": "21 MB · 版本 2.5.13 (118)",
+  "compat": "<b>兼容性：</b>仅支持 64 位 ARM64 设备 · 21 MB · v2.5.13 (118) · 首次安装需允许「未知来源」。未在所有设备上测试 — 若安装失败请使用 Play 商店版本。",
+  "feat": {
+   "title": "惊艳的功能",
+   "sub": "付费版的一切…还有更多",
+   "f": [
+    [
+     "♟️",
+     "14 世界级引擎",
+     "Stockfish、神经网络 Leela、Berserk……各有风格与棋力"
+    ],
+    [
+     "⚔️",
+     "引擎对战",
+     "让两个引擎对决，看谁获胜"
+    ],
+    [
+     "📡",
+     "引擎本地运行",
+     "每个引擎都在您设备的处理器上运行 — 分析在手机本地完成"
+    ],
+    [
+     "👁️",
+     "实时棋盘分析",
+     "读取 chess.com 或 lichess 的棋盘，即时推荐最佳走法"
+    ],
+    [
+     "🔓",
+     "完全解锁",
+     "无付费、无许可、无限制"
+    ]
+   ]
+  },
+  "eng": {
+   "title": "引擎军械库",
+   "sub": "14 个内置引擎 — 全部在您的设备上本地运行",
+   "in": "内置",
+   "all": "全部"
+  },
+  "faq": {
+   "title": "常见问题",
+   "sub": "你需要知道的一切",
+   "q": [
+    [
+     "如何安装？",
+     "下载 APK，开启「未知来源」，然后安装。如有旧版本请先卸载。"
+    ],
+    [
+     "真的免费吗？",
+     "是的，100% — 所有高级功能已解锁。"
+    ],
+    [
+     "为什么免费？",
+     "许可验证已彻底移除 — 所有高级功能无需订阅或付费即可使用，全部保持解锁。"
+    ],
+    [
+     "支持的安卓版本？",
+     "任何 64 位（ARM64）安卓设备。若修改版 APK 无法安装，请使用下方的 Play 商店官方版本。"
+    ],
+    [
+     "应用需要联网吗？",
+     "引擎计算在您设备的处理器上本地完成，无需联网。而联网功能 — 例如在 chess.com 或 lichess 对弈时读取棋盘 — 则需要互联网连接。"
+    ]
+   ]
+  },
+  "foot": {
+   "note": "引擎归其作者所有 — Stockfish 采用 GPL 许可。",
+   "made": "用 ❤️ 为国际象棋爱好者打造"
+  },
+  "install": {
+   "title": "4 步完成安装",
+   "sub": "不到一分钟",
+   "steps": [
+    [
+     "下载文件",
+     "点击下载按钮获取 APK"
+    ],
+    [
+     "允许未知来源",
+     "设置 → 安全 → 安装未知应用"
+    ],
+    [
+     "安装文件",
+     "点击 APK 并按提示操作"
+    ],
+    [
+     "打开畅玩",
+     "全部解锁"
+    ]
+   ]
+  },
+  "log": {
+   "title": "版本新功能",
+   "sub": "2.5.13 更新亮点",
+   "items": [
+    [
+     "🔓",
+     "移除许可验证",
+     "无订阅、无限制 — 所有高级功能即刻可用"
+    ],
+    [
+     "⚡",
+     "性能更快",
+     "引擎提速，实时分析更流畅"
+    ],
+    [
+     "♟️",
+     "Syzygy 残局库",
+     "内置 3-4-5 子残局库，残局走法完美"
+    ],
+    [
+     "🛡️",
+     "为 64 位 ARM64 打造",
+     "针对现代 64 位安卓设备优化"
+    ]
+   ]
+  },
+  "srcnote": "Elo 数值为 CCRL（40/15）榜单的近似值 — 实际强度因设备硬件和时限而异。<a href=\"https://ccrl.chessdom.com/ccrl/4040/\" target=\"_blank\" rel=\"noopener\">CCRL 排名列表</a>",
+  "misc": {
+   "search": "搜索引擎…",
+   "copy": "📋 复制下载链接",
+   "noresult": "无结果",
+   "copied": "✓ 已复制",
+   "share": "📤 分享",
+   "getapp": "⬇ 获取 APK"
+  },
+  "store": {
+   "btn": "⬇ 在 Google Play 获取",
+   "note": "Google Play 上的官方免费版本 — 自动更新，完全兼容 Play Protect。上方的修改版新增已解锁的高级功能。"
+  },
+  "legal": {
+   "title": "隐私政策与使用条款",
+   "sub": "完全透明 — 了解您的权利与限制",
+   "priv_t": "隐私政策",
+   "p1": "我们不收集任何个人数据 — 引擎计算完全在您的设备上进行",
+   "p2": "本网站使用第三方广告网络（Adsterra）以支持免费服务的持续运营，不使用跟踪 Cookie",
+   "p3": "在修改版中登录完全由您自担风险 — 如警告所述，可能导致封号",
+   "p4": "Play 商店官方版本受 Google 及原开发者的隐私政策约束",
+   "terms_t": "使用条款",
+   "t1": "修改版仅供个人使用 — 禁止重新发布、出售或分享",
+   "t2": "引擎归其作者所有 — Stockfish 采用 GPL 许可，其余引擎遵循各自许可",
+   "t3": "本网站与应用的官方开发者无关联",
+   "t4": "被举报的侵权内容将被立即处理",
+   "contact": "🐛 通过 GitHub Issues 联系我们",
+   "cnote": "用于提问、错误报告或内容删除请求"
+  }
+ },
+ "hi": {
+  "nav": {
+   "f": "फीचर्स",
+   "v": "वर्शन",
+   "l": "नया",
+   "e": "इंजन",
+   "q": "FAQ",
+   "i": "इंस्टॉल",
+   "lg": "गोपनीयता"
+  },
+  "hero": {
+   "badge": "♟️ पूरी तरह अनलॉक — 100% मुफ़्त",
+   "t1": "आपका स्मार्ट शतरंज असिस्टेंट",
+   "sub": "Stockfish के नेतृत्व में 14 वर्ल्ड-क्लास इंजन — आपकी बोर्ड पढ़ता है और लाइव सर्वोत्तम चालें सुझाता है",
+   "cta": "⬇ अभी डाउनलोड करें",
+   "cta2": "फीचर्स देखें"
+  },
+  "stats": [
+   "शक्तिशाली इंजन",
+   "बिना भुगतान अनलॉक",
+   "समर्थित Android"
+  ],
+  "ver": {
+   "title": "अपना वर्शन चुनें",
+   "sub": "एक पूर्ण वर्शन — सब अनलॉक"
+  },
+  "v1": {
+   "tag": "पूर्ण वर्शन — पूरी तरह अनलॉक",
+   "desc": "संशोधित वर्शन, सभी Premium फीचर्स अनलॉक — लॉगिन चेतावनी नीचे।",
+   "warn1": "⚠️ लॉगिन चेतावनी",
+   "warn2": "लॉगिन से बैन का खतरा हो सकता है — लॉगिन न करना बेहतर है। बिना लॉगिन भी फीचर्स बिल्कुल नहीं बदलते — सब अनलॉक रहते हैं।",
+   "note": "✔ सभी Premium फीचर्स लॉगिन के साथ या बिना काम करते हैं।"
+  },
+  "dl": "⬇ APK डाउनलोड",
+  "meta": "21 MB · वर्शन 2.5.13 (118)",
+  "compat": "<b>संगतता:</b> केवल 64-बिट ARM64 डिवाइस · 21 MB · v2.5.13 (118) · पहली बार इंस्टॉल पर «अज्ञात स्रोत» अनुमति दें। हर डिवाइस पर टेस्ट नहीं किया गया — इंस्टॉल न हो तो Play Store वर्शन इस्तेमाल करें।",
+  "feat": {
+   "title": "धमाकेदार फीचर्स",
+   "sub": "पेड वर्शन का सब कुछ… और भी ज़्यादा",
+   "f": [
+    [
+     "♟️",
+     "14 वर्ल्ड-क्लास इंजन",
+     "Stockfish, न्यूरल Leela, Berserk… हर एक अपनी शैली और ताकत के साथ"
+    ],
+    [
+     "⚔️",
+     "इंजन मैच",
+     "दो इंजन आमने-सामने कराएं और जंग देखें"
+    ],
+    [
+     "📡",
+     "इंजन लोकल चलते हैं",
+     "हर इंजन आपके डिवाइस के प्रोसेसर पर चलता है — विश्लेषण फ़ोन पर ही होता है"
+    ],
+    [
+     "👁️",
+     "लाइव बोर्ड विश्लेषण",
+     "chess.com या lichess पर बोर्ड पढ़कर तुरंत सर्वोत्तम चालें सुझाता है"
+    ],
+    [
+     "🔓",
+     "पूरी तरह अनलॉक",
+     "कोई पेमेंट नहीं, लाइसेंस नहीं, कोई सीमा नहीं"
+    ]
+   ]
+  },
+  "eng": {
+   "title": "इंजन शस्त्रागार",
+   "sub": "14 बिल्ट-इन इंजन — सभी आपके डिवाइस पर लोकल चलते हैं",
+   "in": "बिल्ट-इन",
+   "all": "सभी"
+  },
+  "faq": {
+   "title": "सामान्य प्रश्न",
+   "sub": "जो जानना ज़रूरी है",
+   "q": [
+    [
+     "कैसे इंस्टॉल करें?",
+     "APK डाउनलोड करें, «अज्ञात स्रोत» चालू करें, फिर इंस्टॉल करें। पुराना वर्शन पहले हटाएं।"
+    ],
+    [
+     "क्या वाकई मुफ़्त है?",
+     "हाँ, 100% — पूरा Premium अनलॉक।"
+    ],
+    [
+     "यह मुफ़्त क्यों है?",
+     "लाइसेंस चेक पूरी तरह हटा दिया गया है — पूरा Premium बिना सब्सक्रिप्शन या भुगतान काम करता है।"
+    ],
+    [
+     "समर्थित Android?",
+     "कोई भी 64-बिट (ARM64) Android डिवाइस। संशोधित APK इंस्टॉल न हो तो नीचे दिया आधिकारिक Play Store वर्शन इस्तेमाल करें।"
+    ],
+    [
+     "क्या ऐप को इंटरनेट चाहिए?",
+     "इंजन गणनाएँ आपके डिवाइस के प्रोसेसर पर लोकल होती हैं — इंटरनेट नहीं चाहिए। जुड़ी हुई सुविधाएँ — जैसे chess.com या lichess पर खेलते समय बोर्ड पढ़ना — को इंटरनेट कनेक्शन चाहिए।"
+    ]
+   ]
+  },
+  "foot": {
+   "note": "इंजन उनके लेखकों के हैं — Stockfish GPL लाइसेंस पर।",
+   "made": "शतरंज प्रेमियों के लिए ❤️ से बनाया गया"
+  },
+  "install": {
+   "title": "4 चरणों में इंस्टॉल",
+   "sub": "एक मिनट से कम",
+   "steps": [
+    [
+     "फ़ाइल डाउनलोड करें",
+     "डाउनलोड बटन दबाएं और APK पाएं"
+    ],
+    [
+     "अज्ञात स्रोत अनुमति दें",
+     "सेटिंग्स → सुरक्षा → अज्ञात ऐप्स"
+    ],
+    [
+     "फ़ाइल इंस्टॉल करें",
+     "APK पर टैप करें और चरणों का पालन करें"
+    ],
+    [
+     "खोलें और आनंद लें",
+     "सब अनलॉक"
+    ]
+   ]
+  },
+  "log": {
+   "title": "वर्शन में नया क्या है",
+   "sub": "अपडेट 2.5.13 की मुख्य बातें",
+   "items": [
+    [
+     "🔓",
+     "लाइसेंस चेक हटाया गया",
+     "कोई सब्सक्रिप्शन नहीं, कोई सीमा नहीं — पूरा Premium तुरंत काम करता है"
+    ],
+    [
+     "⚡",
+     "तेज़ परफ़ॉर्मेंस",
+     "इंजन तेज़, लाइव विश्लेषण और स्मूद"
+    ],
+    [
+     "♟️",
+     "Syzygy टेबलबेस",
+     "बिल्ट-इन 3-4-5-पीस एंडगेम टेबलबेस — बेहतरीन एंडगेम खेल"
+    ],
+    [
+     "🛡️",
+     "64-बिट ARM64 के लिए बना",
+     "आधुनिक 64-बिट Android डिवाइस के लिए अनुकूलित"
+    ]
+   ]
+  },
+  "srcnote": "Elo मान CCRL (40/15) सूचियों के अनुसार लगभग हैं — वास्तविक ताकत डिवाइस और समय-नियंत्रण पर निर्भर करती है। <a href=\"https://ccrl.chessdom.com/ccrl/4040/\" target=\"_blank\" rel=\"noopener\">CCRL रेटिंग सूची</a>",
+  "misc": {
+   "search": "इंजन खोजें…",
+   "copy": "📋 लिंक कॉपी करें",
+   "noresult": "कोई परिणाम नहीं",
+   "copied": "✓ कॉपी हुआ",
+   "share": "📤 शेयर करें",
+   "getapp": "⬇ APK पाएं"
+  },
+  "store": {
+   "btn": "⬇ Google Play से लें",
+   "note": "Google Play पर आधिकारिक मुफ़्त वर्शन — ऑटोमैटिक अपडेट, Play Protect से पूरी तरह संगत। ऊपर का संशोधित वर्शन अनलॉक किए हुए Premium फीचर्स जोड़ता है।"
+  },
+  "legal": {
+   "title": "गोपनीयता और शर्तें",
+   "sub": "पूरी पारदर्शिता — आपके अधिकार और सीमाएँ",
+   "priv_t": "गोपनीयता नीति",
+   "p1": "हम कोई व्यक्तिगत डेटा इकट्ठा नहीं करते — इंजन गणनाएँ पूरी तरह आपके डिवाइस पर होती हैं",
+   "p2": "यह साइट मुफ़्त सेवा को बनाए रखने के लिए बाहरी विज्ञापन नेटवर्क (Adsterra) का उपयोग करती है, बिना ट्रैकिंग कुकीज़",
+   "p3": "संशोधित वर्शन में लॉगिन पूरी तरह आपके जोखिम पर है — चेतावनी के अनुसार बैन हो सकता है",
+   "p4": "Play Store का आधिकारिक वर्शन Google और मूल डेवलपर की नीति के अधीन है",
+   "terms_t": "उपयोग की शर्तें",
+   "t1": "संशोधित वर्शन केवल व्यक्तिगत उपयोग के लिए है — पुनर्वितरण, बिक्री या साझा करना वर्जित है",
+   "t2": "इंजन उनके लेखकों के हैं — Stockfish GPL लाइसेंस पर, बाकी अपनी-अपनी लाइसेंस के तहत",
+   "t3": "यह साइट ऐप के आधिकारिक डेवलपर से संबंधित नहीं है",
+   "t4": "रिपोर्ट की गई उल्लंघनाएँ तुरंत निपटाई जाएँगी",
+   "contact": "🐛 GitHub Issues से संपर्क करें",
+   "cnote": "सवालों, बग रिपोर्ट या कंटेंट हटाने के अनुरोध के लिए"
+  }
+ }
+};
+
+const LANGS={ar:"🇸🇦 العربية",en:"🇬🇧 English",fr:"🇫🇷 Français",es:"🇪🇸 Español",de:"🇩🇪 Deutsch",tr:"🇹🇷 Türkçe",ru:"🇷🇺 Русский",pt:"🇵🇹 Português",zh:"🇨🇳 中文",hi:"🇮🇳 हिन्दी"};
+const RTL=["ar","he","fa","ur"];
+let cur=null;
+function detect(){
+  const saved=localStorage.getItem("cca_lang");
+  if(saved&&I18N[saved])return saved;
+  const nav=[...(navigator.languages||[]),navigator.language].filter(Boolean);
+  for(const l of nav){const c=l.slice(0,2).toLowerCase();if(I18N[c])return c;}
+  return "en";
+}
+function apply(){
+  const d=I18N[cur]||I18N.en, fb=I18N.en;
+  const t=(k,o)=>k.split(".").reduce((a,x)=>a&&a[x],o);
+  document.documentElement.lang=cur;
+  document.documentElement.dir=RTL.includes(cur)?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    let v=t(el.dataset.i18n,d); if(v===undefined)v=t(el.dataset.i18n,fb);
+    if(typeof v==="string")el.innerHTML=v;
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{
+    let v=t(el.dataset.i18nPh,d); if(v===undefined)v=t(el.dataset.i18nPh,fb);
+    if(typeof v==="string")el.placeholder=v;
+  });
+  document.querySelectorAll("#fgrid .fcard").forEach((c,i)=>{
+    const F=(d.feat&&d.feat.f&&d.feat.f[i])||fb.feat.f[i];
+    c.querySelector(".ico").textContent=F[0];
+    c.querySelector("h4").textContent=F[1];
+    c.querySelector("p").textContent=F[2];
+  });
+  document.querySelectorAll("#steplist .step").forEach((c,i)=>{
+    const S=d.install.steps[i]||fb.install.steps[i];
+    c.querySelector("h4").textContent=S[0];
+    c.querySelector("p").textContent=S[1];
+  });
+  document.querySelectorAll("#loggrid .fcard").forEach((c,i)=>{
+    const L=(d.log&&d.log.items&&d.log.items[i])||fb.log.items[i];
+    c.querySelector(".ico").textContent=L[0];
+    c.querySelector("h4").textContent=L[1];
+    c.querySelector("p").textContent=L[2];
+  });
+  document.querySelectorAll("#faqlist details").forEach((dt,i)=>{
+    dt.querySelector("summary").textContent=d.faq.q[i][0];
+    dt.querySelector("p").textContent=d.faq.q[i][1];
+  });
+  document.querySelectorAll("[data-stat]").forEach((el,i)=>{el.textContent=d.stats[i];});
+  const sel=document.getElementById("lang");sel.value=cur;
+  localStorage.setItem("cca_lang",cur);
+}
+/* init lang */
+(function(){
+  const sel=document.getElementById("lang");
+  Object.entries(LANGS).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v;sel.appendChild(o);});
+  cur=detect();apply();
+  sel.addEventListener("change",e=>{cur=e.target.value;apply();});
+})();
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("on")),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,target=+el.dataset.count,suf=el.dataset.suffix||"";const t0=performance.now();
+  (function tick(t){const p=Math.min((t-t0)/1400,1),v=Math.round(target*(1-Math.pow(1-p,3)));
+    el.textContent=v+suf;if(p<1)requestAnimationFrame(tick);})(t0);
+}),{threshold:.6});
+document.querySelectorAll("[data-count]").forEach(el=>cio.observe(el));
+/* progress bar + totop */
+const gbar=document.getElementById("getbar");
+addEventListener("scroll",()=>{
+  const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById("pbar").style.width=p+"%";
+  document.getElementById("totop").classList.toggle("show",h.scrollTop>600);
+  gbar.classList.toggle("show",h.scrollTop>innerHeight*.75);
+},{passive:true});
+document.getElementById("totop").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+/* copy buttons */
+document.querySelectorAll(".copybtn").forEach(b=>{
+  b.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.copy);}catch(e){
+      const ta=document.createElement("textarea");ta.value=b.dataset.copy;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+    const old=b.textContent;b.textContent=I18N[cur].misc.copied;setTimeout(()=>b.textContent=old,1600);
+  });
+});
+/* engine filters */
+let curFilter="all";
+document.querySelectorAll(".filter-pill").forEach(p=>{
+  p.addEventListener("click",()=>{
+    document.querySelectorAll(".filter-pill").forEach(x=>x.classList.remove("on"));
+    p.classList.add("on");curFilter=p.dataset.filter;filterEng();
+  });
+});
+function filterEng(){
+  const q=(document.getElementById("engsearch").value||"").toLowerCase();
+  let vis=0;
+  document.querySelectorAll("#enggrid .eng").forEach(el=>{
+    const okF=curFilter==="all"||el.classList.contains("e-"+curFilter);
+    const okQ=!q||el.querySelector("b").textContent.toLowerCase().includes(q);
+    const show=okF&&okQ;el.classList.toggle("hide",!show);if(show)vis++;
+  });
+  document.getElementById("noresult").style.display=vis?"none":"block";
+}
+document.getElementById("engsearch").addEventListener("input",filterEng);
+/* burger menu */
+const burger=document.getElementById("burger"),nl=document.querySelector(".navlinks");
+burger.addEventListener("click",()=>nl.classList.toggle("open"));
+document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>nl.classList.remove("open")));
+/* scroll spy */
+const spy=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  document.querySelectorAll(".navlinks a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id));
+}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section[id]").forEach(sec=>spy.observe(sec));
+/* share */
+document.getElementById("sharebtn").addEventListener("click",async()=>{
+  try{
+    if(navigator.share){await navigator.share({title:document.title,text:document.querySelector(".sub").textContent,url:location.href});}
+    else{await navigator.clipboard.writeText(location.href);}
+  }catch(e){}
+});
+</script>
+</body>
+</html>
